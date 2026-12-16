@@ -1,5 +1,8 @@
 import type { Accent, MergedWord } from '../types';
-import { getAudioCandidates } from './media';
+import { getAudioCandidates, noteMediaFailure, noteMediaSuccess } from './media';
+
+// If a CDN node hangs (e.g. DNS-polluted on mobile networks), move on instead of waiting forever.
+const AUDIO_TIMEOUT_MS = 6000;
 
 // Global singleton <audio> element for iOS Safari user-gesture unlock & zero overlap
 let singletonAudio: HTMLAudioElement | null = null;
@@ -98,18 +101,45 @@ export function playWordAudio(
       speakFallback(word.word, accent, currentSession);
       return;
     }
+    const candidate = candidates[idx];
+    let settled = false;
+    const timer = window.setTimeout(() => {
+      if (settled || currentSession !== playSessionId) return;
+      settled = true;
+      noteMediaFailure(candidate);
+      tryIndex(idx + 1);
+    }, AUDIO_TIMEOUT_MS);
+    const settle = (ok: boolean) => {
+      if (settled) return;
+      settled = true;
+      window.clearTimeout(timer);
+      if (ok) noteMediaSuccess(candidate);
+      else noteMediaFailure(candidate);
+    };
+
     audio.onended = null;
+    audio.onplaying = () => {
+      if (currentSession !== playSessionId) return;
+      settle(true);
+    };
     audio.onerror = () => {
       if (currentSession !== playSessionId) return;
+      settle(false);
       tryIndex(idx + 1);
     };
-    audio.src = candidates[idx];
+    audio.src = candidate;
     const playPromise = audio.play();
     if (playPromise) {
-      playPromise.catch(() => {
-        if (currentSession !== playSessionId) return;
-        tryIndex(idx + 1);
-      });
+      playPromise
+        .then(() => {
+          if (currentSession !== playSessionId) return;
+          settle(true);
+        })
+        .catch(() => {
+          if (currentSession !== playSessionId) return;
+          settle(false);
+          tryIndex(idx + 1);
+        });
     }
   };
 

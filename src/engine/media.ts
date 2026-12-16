@@ -4,11 +4,51 @@ const DEFAULT_CDN_BASES = [
   'https://fastly.jsdelivr.net/gh/designfuchen/word-atlas@main/public/atlas',
   'https://gcore.jsdelivr.net/gh/designfuchen/word-atlas@main/public/atlas',
   'https://cdn.jsdelivr.net/gh/designfuchen/word-atlas@main/public/atlas',
+  'https://quantil.jsdelivr.net/gh/designfuchen/word-atlas@main/public/atlas',
+  'https://testingcf.jsdelivr.net/gh/designfuchen/word-atlas@main/public/atlas',
+  'https://raw.githubusercontent.com/designfuchen/word-atlas/main/public/atlas',
 ];
+
+// Session-level CDN health: remember which base actually worked / failed so
+// later cards and prefetches skip dead nodes instead of timing out on each one.
+let preferredBase: string | null = null;
+const failedBases = new Set<string>();
+
+function matchDefaultBase(url: string): string | null {
+  return DEFAULT_CDN_BASES.find((b) => url.startsWith(b)) ?? null;
+}
+
+export function noteMediaSuccess(url: string): void {
+  const base = matchDefaultBase(url);
+  if (!base) return;
+  failedBases.delete(base);
+  preferredBase = base;
+}
+
+export function noteMediaFailure(url: string): void {
+  const base = matchDefaultBase(url);
+  if (!base) return;
+  failedBases.add(base);
+  if (preferredBase === base) preferredBase = null;
+}
+
+function orderedDefaultBases(): string[] {
+  const healthy: string[] = [];
+  const broken: string[] = [];
+  for (const base of DEFAULT_CDN_BASES) {
+    if (failedBases.has(base)) broken.push(base);
+    else healthy.push(base);
+  }
+  if (preferredBase && healthy.includes(preferredBase)) {
+    return [preferredBase, ...healthy.filter((b) => b !== preferredBase), ...broken];
+  }
+  return [...healthy, ...broken];
+}
 
 function getBases(customMediaBaseUrl?: string): string[] {
   const trimmed = (customMediaBaseUrl || '').trim().replace(/\/+$/, '');
-  return trimmed ? [trimmed, ...DEFAULT_CDN_BASES] : DEFAULT_CDN_BASES;
+  const defaults = orderedDefaultBases();
+  return trimmed ? [trimmed, ...defaults] : defaults;
 }
 
 export function getImageCandidates(word: MergedWord, customMediaBaseUrl?: string): string[] {
@@ -48,8 +88,38 @@ export function normalizeProtocol(url: string): string {
   return url.startsWith('//') ? `https:${url}` : url;
 }
 
+const PREFETCH_TIMEOUT_MS = 5000;
+
+/**
+ * Try candidate URLs in order with a hard timeout so one blocked CDN node
+ * never stalls the prefetch worker; remembers the first working base.
+ */
+async function prefetchFirstOk(urls: string[]): Promise<boolean> {
+  if (urls.length === 0) return false;
+  if (!urls[0].startsWith('http')) return true; // data: URL already local
+  for (const url of urls) {
+    if (!url.startsWith('http')) continue;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), PREFETCH_TIMEOUT_MS);
+    try {
+      const res = await fetch(url, { mode: 'cors', signal: controller.signal });
+      if (res.ok) {
+        noteMediaSuccess(url);
+        return true;
+      }
+      noteMediaFailure(url);
+    } catch {
+      noteMediaFailure(url);
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  return false;
+}
+
 /**
  * Silently pre-cache today's queue images + audio into Service Worker CacheStorage.
+ * Falls through CDN candidates on failure so the working mirror lands in cache.
  */
 export async function prefetchMediaForWords(
   words: MergedWord[],
@@ -68,14 +138,8 @@ export async function prefetchMediaForWords(
     while (idx < words.length) {
       const current = words[idx++];
       try {
-        const imgUrl = getImageCandidates(current, customMediaBaseUrl)[0];
-        if (imgUrl && imgUrl.startsWith('http')) {
-          await fetch(imgUrl, { mode: 'cors' }).catch(() => {});
-        }
-        const audioUrl = getAudioCandidates(current, accent, customMediaBaseUrl)[0];
-        if (audioUrl && audioUrl.startsWith('http')) {
-          await fetch(audioUrl, { mode: 'cors' }).catch(() => {});
-        }
+        await prefetchFirstOk(getImageCandidates(current, customMediaBaseUrl));
+        await prefetchFirstOk(getAudioCandidates(current, accent, customMediaBaseUrl));
       } catch {
         // best-effort silent prefetch
       } finally {

@@ -5,6 +5,8 @@ export type StudyMode = 'intro' | 'word2img' | 'img2word';
 export type ReviewMode = 'word2img' | 'img2word';
 export type SyncMode = 'direct' | 'proxy';
 export type RatingChoice = 'again' | 'hard' | 'good';
+export type FreqBand = 'high' | 'mid' | 'low';
+export type DrillOrder = 'fsrs' | 'frequency';
 
 export interface WordSense {
   pos: string;
@@ -22,6 +24,8 @@ export interface BuiltinWord {
   senses: WordSense[];
   examples: string[];
   source: 'word-atlas';
+  freqRank?: number; // COCA rank, falling back to BNC; 0 = unranked
+  freqBand?: FreqBand;
 }
 
 export interface WordOverride {
@@ -55,6 +59,8 @@ export interface MergedWord {
   senses: WordSense[];
   examples: string[];
   source: 'word-atlas' | 'custom';
+  freqRank?: number;
+  freqBand?: FreqBand;
   imageUrl?: string;
   customImageDataUrl?: string;
   audioUsUrl?: string;
@@ -98,6 +104,8 @@ export interface AppSettings {
   accent: Accent;
   autoPlay: boolean;
   activeBook: ActiveBook;
+  drillOrder: DrillOrder; // 'fsrs' = review-first smart order, 'frequency' = new words high -> mid -> low
+  skipBasicA1: boolean; // frequency mode only: skip CEFR A1 words
   mediaBaseUrl: string; // optional custom R2 URL
   syncMode: SyncMode;
   githubToken: string;

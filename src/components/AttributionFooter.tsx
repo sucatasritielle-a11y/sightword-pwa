@@ -32,7 +32,16 @@ export function AttributionFooter() {
         >
           KyleBing/english-vocabulary
         </a>
-        （BSD-3-Clause）；记忆曲线引擎采用{' '}
+        （BSD-3-Clause）；词频排名来自{' '}
+        <a
+          href="https://github.com/skywind3000/ECDICT"
+          target="_blank"
+          rel="noreferrer"
+          className="underline hover:text-slate-600"
+        >
+          ECDICT
+        </a>
+        （MIT，COCA/BNC 字段）；记忆曲线引擎采用{' '}
         <a
           href="https://github.com/open-spaced-repetition/ts-fsrs"
           target="_blank"

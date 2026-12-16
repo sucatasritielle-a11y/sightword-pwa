@@ -10,8 +10,17 @@ import {
   VolumeX,
   WifiOff,
 } from 'lucide-react';
-import { db, getMergedWord, getMergedWords, safeDbWrite, updateSettings } from '../db/database';
+import {
+  db,
+  getFrequencyBandStats,
+  getMergedWord,
+  getMergedWords,
+  safeDbWrite,
+  updateSettings,
+  type FrequencyBandStat,
+} from '../db/database';
 import { playWordAudio, stopAudio, unlockAudioGesture } from '../engine/audio';
+import { FREQ_BAND_LABEL } from '../engine/frequency';
 import { prefetchMediaForWords } from '../engine/media';
 import {
   advanceIntroCard,
@@ -25,6 +34,7 @@ import type {
   ActiveBook,
   AppSettings,
   DailyStats,
+  DrillOrder,
   MergedWord,
   QueueItem,
   RatingChoice,
@@ -63,12 +73,23 @@ export function StudyPage({ settings, onSettingsChange, onSessionActiveChange }:
   });
   const [syncMsg, setSyncMsg] = useState<string>('');
   const [syncing, setSyncing] = useState(false);
+  const [bandStats, setBandStats] = useState<FrequencyBandStat[] | null>(null);
 
   const loadPlan = useCallback(async () => {
-    const res = await buildDailyPlan(settings.activeBook, settings.dailyTarget);
+    const res = await buildDailyPlan(settings.activeBook, settings.dailyTarget, new Date(), {
+      drillOrder: settings.drillOrder,
+      skipBasicA1: settings.skipBasicA1,
+    });
     setPlan(res);
     setQueue(res.queue);
     setStats(res.stats);
+
+    if (settings.drillOrder === 'frequency') {
+      const statsRes = await getFrequencyBandStats(settings.activeBook, settings.skipBasicA1);
+      setBandStats(statsRes);
+    } else {
+      setBandStats(null);
+    }
 
     const uniqueIds = Array.from(new Set(res.queue.map((q) => q.wordId)));
     const merged = await getMergedWords(uniqueIds);
@@ -84,7 +105,14 @@ export function StudyPage({ settings, onSettingsChange, onSessionActiveChange }:
     } else {
       setPrefetchProgress({ done: 0, total: 0 });
     }
-  }, [settings.activeBook, settings.dailyTarget, settings.accent, settings.mediaBaseUrl]);
+  }, [
+    settings.activeBook,
+    settings.dailyTarget,
+    settings.drillOrder,
+    settings.skipBasicA1,
+    settings.accent,
+    settings.mediaBaseUrl,
+  ]);
 
   useEffect(() => {
     if (!inSession) {
@@ -452,6 +480,8 @@ export function StudyPage({ settings, onSettingsChange, onSessionActiveChange }:
     settings.lastBackupAt > 0
       ? Math.floor((Date.now() - settings.lastBackupAt) / (24 * 60 * 60 * 1000))
       : -1;
+  const isFrequencyMode = settings.drillOrder === 'frequency';
+  const currentBand = bandStats?.find((b) => b.learned < b.total)?.band ?? null;
 
   return (
     <div className="max-w-lg mx-auto px-4 pt-5 pb-24 space-y-5">
@@ -498,11 +528,130 @@ export function StudyPage({ settings, onSettingsChange, onSessionActiveChange }:
         })}
       </div>
 
+      {/* Drill Order Switcher: smart FSRS vs frequency-ordered */}
+      <div className="grid grid-cols-2 gap-1.5 bg-slate-200/60 p-1 rounded-2xl">
+        {(
+          [
+            ['fsrs', '智能复习', 'FSRS 到期优先'],
+            ['frequency', '词频顺序', '高频 → 中频 → 低频'],
+          ] as [DrillOrder, string, string][]
+        ).map(([value, label, sub]) => {
+          const active = settings.drillOrder === value;
+          return (
+            <button
+              key={value}
+              type="button"
+              onClick={async () => {
+                if (settings.drillOrder === value) return;
+                const updated = await updateSettings({ drillOrder: value });
+                onSettingsChange(updated);
+              }}
+              className={`py-2 rounded-xl text-center transition-all ${
+                active
+                  ? 'bg-white text-slate-900 shadow-sm'
+                  : 'text-slate-500 hover:text-slate-700'
+              }`}
+            >
+              <div className="text-xs font-semibold">{label}</div>
+              <div className="text-[10px] opacity-70 mt-0.5">{sub}</div>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Frequency Mode Panel: band progress + skip A1 toggle */}
+      {isFrequencyMode && (
+        <section className="rounded-3xl bg-white p-4 border border-slate-200/70 space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <div>
+              <div className="text-xs font-medium text-slate-400">词频顺序刷词</div>
+              <div className="text-sm font-bold text-slate-900 mt-0.5">
+                {currentBand
+                  ? `当前档位：${FREQ_BAND_LABEL[currentBand]}`
+                  : '三档词已全部学过'}
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={async () => {
+                const updated = await updateSettings({ skipBasicA1: !settings.skipBasicA1 });
+                onSettingsChange(updated);
+              }}
+              className={`flex items-center gap-2 px-2.5 py-1.5 rounded-full text-[11px] font-semibold border shrink-0 transition-colors ${
+                settings.skipBasicA1
+                  ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                  : 'bg-slate-100 text-slate-500 border-slate-200'
+              }`}
+              aria-pressed={settings.skipBasicA1}
+            >
+              <span
+                className={`w-6 h-3.5 rounded-full relative transition-colors ${
+                  settings.skipBasicA1 ? 'bg-emerald-500' : 'bg-slate-300'
+                }`}
+              >
+                <span
+                  className={`absolute top-0.5 w-2.5 h-2.5 rounded-full bg-white transition-all ${
+                    settings.skipBasicA1 ? 'left-3' : 'left-0.5'
+                  }`}
+                />
+              </span>
+              <span>跳过 A1 基础词</span>
+            </button>
+          </div>
+
+          <div className="grid grid-cols-3 gap-2">
+            {(bandStats ?? []).map((b) => {
+              const active = currentBand === b.band;
+              const pct = b.total > 0 ? Math.round((b.learned / b.total) * 100) : 0;
+              return (
+                <div
+                  key={b.band}
+                  className={`rounded-2xl p-2.5 border ${
+                    active
+                      ? 'bg-emerald-50/70 border-emerald-200'
+                      : 'bg-[#F8F7F4] border-transparent'
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <span
+                      className={`text-xs font-semibold ${
+                        active ? 'text-emerald-800' : 'text-slate-600'
+                      }`}
+                    >
+                      {FREQ_BAND_LABEL[b.band]}
+                    </span>
+                    <span className="text-[11px] font-mono text-slate-400">
+                      {b.learned}/{b.total}
+                    </span>
+                  </div>
+                  <div className="h-1.5 rounded-full bg-slate-200/80 mt-2 overflow-hidden">
+                    <div
+                      className={`h-full rounded-full ${
+                        active ? 'bg-emerald-500' : 'bg-slate-400/70'
+                      }`}
+                      style={{ width: `${pct}%` }}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <p className="text-[11px] text-slate-400 leading-relaxed">
+            {settings.skipBasicA1
+              ? '已跳过 CEFR A1 基础词（and / in / it 等）；关掉开关即恢复。'
+              : '新词严格按 COCA/BNC 词频从高到低取：先刷完高频，再中频，最后低频；到期复习仍优先。'}
+          </p>
+        </section>
+      )}
+
       {/* Main Daily Quota Card */}
       <section className="rounded-3xl bg-white p-6 shadow-[0_8px_30px_rgb(15,23,42,0.05)] border border-slate-200/70 space-y-5">
         <div className="flex items-center justify-between">
           <div>
-            <div className="text-xs font-medium text-slate-400">今日总量封顶（复习优先）</div>
+            <div className="text-xs font-medium text-slate-400">
+              {isFrequencyMode ? '今日总量封顶（词频顺序）' : '今日总量封顶（复习优先）'}
+            </div>
             <div className="flex items-baseline gap-2 mt-1">
               <span className="text-4xl font-bold text-slate-900">{plan?.doneCount ?? 0}</span>
               <span className="text-sm text-slate-400">/ {settings.dailyTarget} 词</span>
@@ -523,7 +672,9 @@ export function StudyPage({ settings, onSettingsChange, onSessionActiveChange }:
             </div>
           </div>
           <div className="rounded-2xl bg-[#F8F7F4] p-3.5">
-            <div className="text-xs text-slate-500">待新学（剩余配额）</div>
+            <div className="text-xs text-slate-500">
+              {isFrequencyMode ? '待新学（按词频顺序）' : '待新学（剩余配额）'}
+            </div>
             <div className="text-2xl font-bold text-emerald-700 mt-1">
               {plan?.newCountInQueue ?? 0}
             </div>

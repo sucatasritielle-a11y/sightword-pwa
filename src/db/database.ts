@@ -4,19 +4,23 @@ import type {
   AppSettings,
   BuiltinWord,
   DailyStats,
+  FreqBand,
   MergedWord,
   ProgressRecord,
   WordOverride,
 } from '../types';
 import { getStudyDate } from '../engine/studyDate';
+import { bandOfRank, FREQ_BANDS, isBasicA1 } from '../engine/frequency';
 
-export const CURRENT_SEED_VERSION = 1;
+export const CURRENT_SEED_VERSION = 2;
 
 export const DEFAULT_SETTINGS: AppSettings = {
   dailyTarget: 30,
   accent: 'us',
   autoPlay: true,
   activeBook: 'CET4',
+  drillOrder: 'fsrs',
+  skipBasicA1: false,
   mediaBaseUrl: '',
   syncMode: 'direct',
   githubToken: '',
@@ -100,7 +104,9 @@ export async function ensureSeeded(onProgress?: (pct: number) => void): Promise<
     if (count > 0) return count;
   }
 
-  const res = await fetch(`${import.meta.env.BASE_URL}data/cet46_zero_zh.json`);
+  const res = await fetch(
+    `${import.meta.env.BASE_URL}data/cet46_zero_zh.json?v=${CURRENT_SEED_VERSION}`
+  );
   if (!res.ok) {
     throw new Error(`内置词库加载失败 (HTTP ${res.status})`);
   }
@@ -165,6 +171,8 @@ export function mergeWord(
     senses: override?.senses && override.senses.length > 0 ? override.senses : base.senses,
     examples: override?.examples && override.examples.length > 0 ? override.examples : base.examples,
     source: base.source,
+    freqRank: base.freqRank,
+    freqBand: base.freqBand,
     imageUrl: override?.imageUrl,
     customImageDataUrl: override?.customImageDataUrl,
     audioUsUrl: override?.audioUsUrl,
@@ -230,6 +238,48 @@ export async function getMergedWord(wordId: string): Promise<MergedWord | null> 
     db.wordOverrides.get(wordId),
   ]);
   return mergeWord(builtin, override);
+}
+
+export interface FrequencyBandStat {
+  band: FreqBand;
+  total: number;
+  learned: number;
+}
+
+/**
+ * Per-band progress for the frequency drill mode inside the active book.
+ * `learned` = word already has an FSRS progress record (introduced at least once).
+ * When `skipBasicA1` is true, CEFR A1 words are excluded from both total and learned.
+ */
+export async function getFrequencyBandStats(
+  activeBook: ActiveBook,
+  skipBasicA1 = false
+): Promise<FrequencyBandStat[]> {
+  const ids = await getBookWordIds(activeBook);
+  const [builtins, overrides, progressKeys] = await Promise.all([
+    db.words.bulkGet(ids),
+    db.wordOverrides.bulkGet(ids),
+    db.progress.toCollection().primaryKeys(),
+  ]);
+  const learnedSet = new Set(progressKeys as string[]);
+  const stats: Record<FreqBand, FrequencyBandStat> = {
+    high: { band: 'high', total: 0, learned: 0 },
+    mid: { band: 'mid', total: 0, learned: 0 },
+    low: { band: 'low', total: 0, learned: 0 },
+  };
+
+  for (let i = 0; i < ids.length; i++) {
+    const builtin = builtins[i];
+    const override = overrides[i];
+    const cefr = override?.cefr ?? builtin?.cefr ?? '';
+    if (skipBasicA1 && isBasicA1({ cefr })) continue;
+    const band = builtin?.freqBand ?? bandOfRank(builtin?.freqRank ?? 0);
+    const bucket = stats[band];
+    bucket.total++;
+    if (learnedSet.has(ids[i])) bucket.learned++;
+  }
+
+  return FREQ_BANDS.map((band) => stats[band]);
 }
 
 export async function getOrCreateDailyStats(

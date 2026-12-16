@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { ExternalLink, Eye, Flag, HelpCircle, Volume2 } from 'lucide-react';
 import type { Accent, MergedWord, StudyMode } from '../types';
 import { playWordAudio } from '../engine/audio';
+import { FREQ_BAND_LABEL } from '../engine/frequency';
 import { WordImage } from './WordImage';
 
 interface Props {
@@ -121,6 +122,18 @@ export function FlashCard({
           {word.cefr && (
             <span className="px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 font-mono text-[11px]">
               {word.cefr}
+            </span>
+          )}
+          {word.freqBand && (
+            <span
+              className="px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 font-semibold text-[11px]"
+              title={
+                word.freqRank
+                  ? `COCA/BNC 词频排名 #${word.freqRank}`
+                  : '未收录 COCA/BNC 词频排名'
+              }
+            >
+              {FREQ_BAND_LABEL[word.freqBand]}
             </span>
           )}
         </div>

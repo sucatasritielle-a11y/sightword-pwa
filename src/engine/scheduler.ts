@@ -9,6 +9,7 @@ import {
 import type {
   ActiveBook,
   DailyStats,
+  DrillOrder,
   ProgressRecord,
   QueueItem,
   RatingChoice,
@@ -17,6 +18,7 @@ import type {
   UndoSnapshot,
 } from '../types';
 import { endOfStudyDay, getStudyDate } from './studyDate';
+import { pickNewWordsByFrequency, type FrequencyCandidate } from './frequency';
 
 // Explicitly disable short-term minute steps so Hard/Good always schedule >= 1 day
 // and never fight with our in-session consolidation queue.
@@ -71,6 +73,11 @@ export interface DailyPlanResult {
   targetTotal: number;
 }
 
+export interface DailyPlanOptions {
+  drillOrder?: DrillOrder;
+  skipBasicA1?: boolean;
+}
+
 /**
  * Build today's study queue with strict daily total cap:
  *   U = reviewedIds ∪ newLearnedIds ∪ pendingAgainIds
@@ -78,12 +85,17 @@ export interface DailyPlanResult {
  *   1. Always keep pendingAgainIds (never truncated if T is lowered)
  *   2. Fill due review words up to R
  *   3. Fill remaining quota with unseen new words
+ *      - drillOrder 'fsrs': existing key order (review-first smart mode)
+ *      - drillOrder 'frequency': strict high -> mid -> low band, COCA/BNC rank ascending
  */
 export async function buildDailyPlan(
   activeBook: ActiveBook,
   dailyTarget: number,
-  now: Date = new Date()
+  now: Date = new Date(),
+  options: DailyPlanOptions = {}
 ): Promise<DailyPlanResult> {
+  const drillOrder: DrillOrder = options.drillOrder ?? 'fsrs';
+  const skipBasicA1 = options.skipBasicA1 ?? false;
   const today = getStudyDate(now);
   const cutoffTs = endOfStudyDay(today);
   const stats = await getOrCreateDailyStats(today, dailyTarget);
@@ -127,11 +139,33 @@ export async function buildDailyPlan(
     const learnedKeys = new Set(
       (await db.progress.toCollection().primaryKeys()) as string[]
     );
-    const candidateNewIds: string[] = [];
-    for (const id of bookWordIdSet) {
-      if (!learnedKeys.has(id) && !occupiedSet.has(id)) {
-        candidateNewIds.push(id);
-        if (candidateNewIds.length >= newQuota) break;
+    let candidateNewIds: string[] = [];
+    if (drillOrder === 'frequency') {
+      const unlearnedIds: string[] = [];
+      for (const id of bookWordIdSet) {
+        if (!learnedKeys.has(id) && !occupiedSet.has(id)) unlearnedIds.push(id);
+      }
+      const [builtins, overrides] = await Promise.all([
+        db.words.bulkGet(unlearnedIds),
+        db.wordOverrides.bulkGet(unlearnedIds),
+      ]);
+      const candidates: FrequencyCandidate[] = unlearnedIds.map((id, idx) => {
+        const builtin = builtins[idx];
+        const override = overrides[idx];
+        return {
+          id,
+          freqRank: builtin?.freqRank,
+          freqBand: builtin?.freqBand,
+          cefr: override?.cefr ?? builtin?.cefr ?? '',
+        };
+      });
+      candidateNewIds = pickNewWordsByFrequency(candidates, newQuota, { skipBasicA1 });
+    } else {
+      for (const id of bookWordIdSet) {
+        if (!learnedKeys.has(id) && !occupiedSet.has(id)) {
+          candidateNewIds.push(id);
+          if (candidateNewIds.length >= newQuota) break;
+        }
       }
     }
     for (const id of candidateNewIds) {

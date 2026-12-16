@@ -209,6 +209,49 @@ export function SettingsPage({ settings, onSettingsChange }: Props) {
         </div>
 
         <div className="flex items-center justify-between text-xs">
+          <span className="text-slate-600">刷词方式</span>
+          <div className="flex gap-1.5">
+            {(
+              [
+                ['fsrs', '智能复习'],
+                ['frequency', '词频顺序'],
+              ] as const
+            ).map(([mode, label]) => (
+              <button
+                key={mode}
+                type="button"
+                onClick={async () => {
+                  const updated = await updateSettings({ drillOrder: mode });
+                  onSettingsChange(updated);
+                }}
+                className={`px-3 py-1.5 rounded-xl font-semibold ${
+                  settings.drillOrder === mode
+                    ? 'bg-slate-900 text-white'
+                    : 'bg-slate-100 text-slate-600'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {settings.drillOrder === 'frequency' && (
+          <label className="flex items-center justify-between text-xs cursor-pointer">
+            <span className="text-slate-600">词频模式跳过 CEFR A1 基础词</span>
+            <input
+              type="checkbox"
+              checked={settings.skipBasicA1}
+              onChange={async (e) => {
+                const updated = await updateSettings({ skipBasicA1: e.target.checked });
+                onSettingsChange(updated);
+              }}
+              className="w-4 h-4 accent-emerald-600"
+            />
+          </label>
+        )}
+
+        <div className="flex items-center justify-between text-xs">
           <span className="text-slate-600">默认发音与音标</span>
           <div className="flex gap-1.5">
             {(['us', 'uk'] as const).map((acc) => (

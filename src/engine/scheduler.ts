@@ -59,7 +59,10 @@ export function deserializeCard(raw: SerializedFsrsCard): Card {
 }
 
 export function nextReviewMode(lastMode?: ReviewMode): ReviewMode {
-  return lastMode === 'word2img' ? 'img2word' : 'word2img';
+  // 3-mode rotation: word2img -> img2word -> word2sense -> word2img
+  if (lastMode === 'word2img') return 'img2word';
+  if (lastMode === 'img2word') return 'word2sense';
+  return 'word2img';
 }
 
 export interface DailyPlanResult {
@@ -308,7 +311,8 @@ export async function submitCardRating(
     const insertAt = Math.min(rest.length, Math.max(3, Math.min(4, rest.length)));
     const retryItem: QueueItem = {
       wordId: head.wordId,
-      mode: nextReviewMode(modeForRecord),
+      // A missed sense quiz is re-tested with the same quiz type so word->meaning sticks.
+      mode: modeForRecord === 'word2sense' ? 'word2sense' : nextReviewMode(modeForRecord),
       isNew: head.isNew,
       isConsolidation: true,
     };

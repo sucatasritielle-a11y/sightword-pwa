@@ -22,6 +22,7 @@ import {
 import { playWordAudio, stopAudio, unlockAudioGesture } from '../engine/audio';
 import { FREQ_BAND_LABEL } from '../engine/frequency';
 import { prefetchMediaForWords } from '../engine/media';
+import { buildSenseQuiz, loadQuizPool, type SenseQuizOption } from '../engine/quiz';
 import {
   advanceIntroCard,
   buildDailyPlan,
@@ -74,6 +75,9 @@ export function StudyPage({ settings, onSettingsChange, onSessionActiveChange }:
   const [syncMsg, setSyncMsg] = useState<string>('');
   const [syncing, setSyncing] = useState(false);
   const [bandStats, setBandStats] = useState<FrequencyBandStat[] | null>(null);
+  const [senseQuiz, setSenseQuiz] = useState<SenseQuizOption[] | undefined>(undefined);
+  const [senseQuizWordId, setSenseQuizWordId] = useState<string | null>(null);
+  const [senseSelectedIdx, setSenseSelectedIdx] = useState<number | null>(null);
 
   const loadPlan = useCallback(async () => {
     const res = await buildDailyPlan(settings.activeBook, settings.dailyTarget, new Date(), {
@@ -95,6 +99,9 @@ export function StudyPage({ settings, onSettingsChange, onSessionActiveChange }:
     const merged = await getMergedWords(uniqueIds);
     const map = new Map(merged.map((w) => [w.id, w]));
     setWordMap(map);
+
+    // Warm the quiz distractor pool in the background so word->sense cards open instantly
+    loadQuizPool().catch(() => {});
 
     // Silent background pre-caching of today's queue (<= ~1.1MB for 30 words)
     if (merged.length > 0) {
@@ -131,6 +138,31 @@ export function StudyPage({ settings, onSettingsChange, onSessionActiveChange }:
   const currentItem = queue[0];
   const currentWord = currentItem ? wordMap.get(currentItem.wordId) : undefined;
 
+  // Build 4-option word -> English definition quiz whenever a word2sense card is on top
+  useEffect(() => {
+    setSenseSelectedIdx(null);
+    if (currentItem?.mode !== 'word2sense' || !currentWord) {
+      setSenseQuiz(undefined);
+      setSenseQuizWordId(null);
+      return;
+    }
+    let cancelled = false;
+    setSenseQuiz(undefined);
+    setSenseQuizWordId(currentWord.id);
+    loadQuizPool()
+      .then((pool) => {
+        if (cancelled) return;
+        setSenseQuiz(buildSenseQuiz(currentWord, pool));
+      })
+      .catch(() => {
+        if (!cancelled) setSenseQuiz([]);
+      });
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentItem?.wordId, currentItem?.mode, currentItem?.isConsolidation, currentWord?.id]);
+
   const maybePlayForItem = useCallback(
     (item: QueueItem | undefined, shouldAutoPlay: boolean) => {
       if (!item || !shouldAutoPlay) return;
@@ -149,6 +181,7 @@ export function StudyPage({ settings, onSettingsChange, onSessionActiveChange }:
     setInSession(true);
     setRevealed(false);
     setUsedHint(false);
+    setSenseSelectedIdx(null);
     setUndoStack([]);
     setSyncMsg('');
     if (queue[0]) {
@@ -188,7 +221,12 @@ export function StudyPage({ settings, onSettingsChange, onSessionActiveChange }:
     setQueue(nextQueue);
     setRevealed(false);
     setUsedHint(false);
+    setSenseSelectedIdx(null);
     maybePlayForItem(nextQueue[0], settings.autoPlay);
+  };
+
+  const handleSelectSense = (idx: number) => {
+    setSenseSelectedIdx((prev) => (prev === null ? idx : prev));
   };
 
   const handleRate = async (rating: RatingChoice) => {
@@ -200,6 +238,7 @@ export function StudyPage({ settings, onSettingsChange, onSessionActiveChange }:
     setStats(nextStats);
     setRevealed(false);
     setUsedHint(false);
+    setSenseSelectedIdx(null);
     maybePlayForItem(nextQueue[0], settings.autoPlay);
   };
 
@@ -213,6 +252,7 @@ export function StudyPage({ settings, onSettingsChange, onSessionActiveChange }:
     setStats(last.prevDailyStats);
     setRevealed(false);
     setUsedHint(false);
+    setSenseSelectedIdx(null);
   };
 
   const handleWordLookup = async (token: string) => {
@@ -396,6 +436,13 @@ export function StudyPage({ settings, onSettingsChange, onSessionActiveChange }:
                 revealed={revealed}
                 accent={settings.accent}
                 mediaBaseUrl={settings.mediaBaseUrl}
+                senseQuiz={
+                  currentItem.mode === 'word2sense' && senseQuizWordId === currentWord.id
+                    ? senseQuiz
+                    : undefined
+                }
+                senseSelectedIdx={senseSelectedIdx}
+                onSelectSense={handleSelectSense}
                 onReveal={handleReveal}
                 onToggleAccent={handleToggleAccent}
                 onWordLookup={handleWordLookup}
@@ -406,7 +453,40 @@ export function StudyPage({ settings, onSettingsChange, onSessionActiveChange }:
 
             {/* Bottom 1/3 Ergonomic Thumb Zone */}
             <div className="pt-2 pb-1">
-              {currentItem.mode === 'intro' ? (
+              {currentItem.mode === 'word2sense' && senseQuiz && senseQuiz.length > 0 ? (
+                senseSelectedIdx === null ? (
+                  <div className="w-full py-4 rounded-2xl bg-slate-100 text-slate-500 font-medium text-sm text-center">
+                    点选上方英文释义作答
+                  </div>
+                ) : (
+                  <div className="space-y-1.5">
+                    <p
+                      className={`text-center text-xs font-medium ${
+                        senseQuiz[senseSelectedIdx]?.isCorrect
+                          ? 'text-emerald-700'
+                          : 'text-rose-600'
+                      }`}
+                    >
+                      {senseQuiz[senseSelectedIdx]?.isCorrect
+                        ? '对应正确'
+                        : '答错了，已加入本轮重测'}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleRate(senseQuiz[senseSelectedIdx]?.isCorrect ? 'good' : 'again')
+                      }
+                      className="w-full py-4 rounded-2xl bg-slate-900 text-white font-semibold text-base shadow-sm active:scale-[0.98]"
+                    >
+                      继续
+                    </button>
+                  </div>
+                )
+              ) : currentItem.mode === 'word2sense' && senseQuiz === undefined ? (
+                <div className="w-full py-4 rounded-2xl bg-slate-100 text-slate-400 font-medium text-sm text-center">
+                  正在准备选项…
+                </div>
+              ) : currentItem.mode === 'intro' ? (
                 <button
                   type="button"
                   onClick={handleIntroNext}

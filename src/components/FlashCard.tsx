@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
-import { ExternalLink, Eye, Flag, HelpCircle, Volume2 } from 'lucide-react';
+import { Check, ExternalLink, Eye, Flag, HelpCircle, Volume2, X } from 'lucide-react';
 import type { Accent, MergedWord, StudyMode } from '../types';
 import { playWordAudio } from '../engine/audio';
 import { FREQ_BAND_LABEL } from '../engine/frequency';
+import type { SenseQuizOption } from '../engine/quiz';
 import { WordImage } from './WordImage';
 
 interface Props {
@@ -11,6 +12,9 @@ interface Props {
   revealed: boolean;
   accent: Accent;
   mediaBaseUrl: string;
+  senseQuiz?: SenseQuizOption[];
+  senseSelectedIdx?: number | null;
+  onSelectSense?: (idx: number) => void;
   onReveal: () => void;
   onToggleAccent: () => void;
   onWordLookup: (token: string) => void;
@@ -68,6 +72,9 @@ export function FlashCard({
   revealed,
   accent,
   mediaBaseUrl,
+  senseQuiz,
+  senseSelectedIdx = null,
+  onSelectSense,
   onReveal,
   onToggleAccent,
   onWordLookup,
@@ -88,17 +95,22 @@ export function FlashCard({
 
   const ipa = accent === 'uk' ? word.uk || word.us : word.us || word.uk;
   const isIntro = mode === 'intro';
-  const showFull = isIntro || revealed;
+  const isSenseMode = mode === 'word2sense';
+  const isSenseQuiz = isSenseMode && Boolean(senseQuiz && senseQuiz.length > 0);
+  const isSenseLoading = isSenseMode && senseQuiz === undefined;
+  const answered = isSenseQuiz && senseSelectedIdx !== null;
+  const isSenseFallback = isSenseMode && senseQuiz !== undefined && senseQuiz.length === 0;
+  const showFull = isIntro || revealed || answered || isSenseFallback;
   const primaryPos = word.senses[0]?.pos || '';
   const cloze = word.examples[0] ? makeClozeSentence(word.examples[0], word.word) : '';
 
   return (
     <div
       onClick={() => {
-        if (!showFull) onReveal();
+        if (!showFull && mode !== 'word2sense') onReveal();
       }}
       className={`w-full rounded-3xl bg-white shadow-[0_8px_30px_rgb(15,23,42,0.06)] border border-slate-200/70 p-5 flex flex-col gap-4 transition-all ${
-        !showFull ? 'cursor-pointer active:scale-[0.995]' : ''
+        !showFull && mode !== 'word2sense' ? 'cursor-pointer active:scale-[0.995]' : ''
       }`}
     >
       {/* Mode Badge + CEFR */}
@@ -108,7 +120,9 @@ export function FlashCard({
             ? '新词建联 · 声形图直连'
             : mode === 'img2word'
               ? '纯图盲测 · 想出单词'
-              : '看词想图 · 脑中浮现画面'}
+              : mode === 'word2sense'
+                ? '看词选义 · 选出英文释义'
+                : '看词想图 · 脑中浮现画面'}
         </span>
         <div className="flex items-center gap-1.5">
           {word.books.slice(0, 2).map((b) => (
@@ -140,7 +154,7 @@ export function FlashCard({
       </div>
 
       {/* FRONT / FULL IMAGE AREA (shown in intro, img2word front, or revealed back) */}
-      {(isIntro || mode === 'img2word' || revealed) && (
+      {(isIntro || mode === 'img2word' || (mode === 'word2sense' ? showFull : revealed)) && (
         <WordImage
           word={word}
           mediaBaseUrl={mediaBaseUrl}
@@ -208,8 +222,8 @@ export function FlashCard({
         </div>
       )}
 
-      {/* WORD + IPA + AUDIO HEADER (shown in intro, word2img front, or revealed back) */}
-      {(isIntro || mode === 'word2img' || revealed) && (
+      {/* WORD + IPA + AUDIO HEADER (shown in intro, word2img front, word2sense, or revealed back) */}
+      {(isIntro || mode === 'word2img' || mode === 'word2sense' || revealed) && (
         <div
           className={`flex flex-col items-center text-center ${
             mode === 'word2img' && !revealed ? 'py-10' : 'pt-1'
@@ -249,6 +263,54 @@ export function FlashCard({
               <span>在脑中浮现画面后，点击卡片翻面核对</span>
             </div>
           )}
+        </div>
+      )}
+
+      {/* WORD2SENSE QUIZ: pick the matching English definition (zero Chinese) */}
+      {isSenseLoading && (
+        <div className="w-full rounded-2xl bg-[#F8F7F4] px-3.5 py-6 text-center text-xs text-slate-400">
+          正在生成英文释义选项…
+        </div>
+      )}
+      {isSenseQuiz && (
+        <div className="space-y-2">
+          {!answered && (
+            <p className="text-center text-xs text-slate-400">选出这个词对应的英文释义</p>
+          )}
+          {senseQuiz!.map((opt, i) => {
+            const picked = senseSelectedIdx === i;
+            let cls = 'bg-[#F8F7F4] border-slate-200/80 text-slate-700 hover:border-slate-300';
+            if (answered && opt.isCorrect) {
+              cls = 'bg-emerald-50 border-emerald-400 text-emerald-900';
+            } else if (answered && picked && !opt.isCorrect) {
+              cls = 'bg-rose-50 border-rose-300 text-rose-800';
+            } else if (answered) {
+              cls = 'bg-[#F8F7F4] border-slate-200/60 text-slate-400 opacity-70';
+            }
+            return (
+              <button
+                key={i}
+                type="button"
+                disabled={answered}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onSelectSense?.(i);
+                }}
+                className={`w-full text-left rounded-2xl border px-3.5 py-3 text-sm leading-relaxed flex gap-2 items-start transition-colors active:scale-[0.995] ${cls}`}
+              >
+                <span className="shrink-0 mt-0.5 text-[11px] font-semibold px-1.5 py-0.5 rounded bg-white/80 text-slate-500">
+                  {opt.pos || '—'}
+                </span>
+                <span className="flex-1">{opt.text}</span>
+                {answered && opt.isCorrect && (
+                  <Check className="w-4 h-4 shrink-0 text-emerald-600 mt-0.5" />
+                )}
+                {answered && picked && !opt.isCorrect && (
+                  <X className="w-4 h-4 shrink-0 text-rose-500 mt-0.5" />
+                )}
+              </button>
+            );
+          })}
         </div>
       )}
 

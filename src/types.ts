@@ -1,8 +1,8 @@
 export type BookTag = 'CET4' | 'CET6' | 'CUSTOM';
 export type ActiveBook = 'CET4' | 'CET6' | 'ALL' | 'CUSTOM';
 export type Accent = 'us' | 'uk';
-export type StudyMode = 'intro' | 'word2img' | 'img2word';
-export type ReviewMode = 'word2img' | 'img2word';
+export type StudyMode = 'intro' | 'word2img' | 'img2word' | 'word2sense';
+export type ReviewMode = 'word2img' | 'img2word' | 'word2sense';
 export type SyncMode = 'direct' | 'proxy';
 export type RatingChoice = 'again' | 'hard' | 'good';
 export type FreqBand = 'high' | 'mid' | 'low';

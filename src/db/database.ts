@@ -100,7 +100,7 @@ export async function ensureSeeded(onProgress?: (pct: number) => void): Promise<
     if (count > 0) return count;
   }
 
-  const res = await fetch('/data/cet46_zero_zh.json');
+  const res = await fetch(`${import.meta.env.BASE_URL}data/cet46_zero_zh.json`);
   if (!res.ok) {
     throw new Error(`内置词库加载失败 (HTTP ${res.status})`);
   }

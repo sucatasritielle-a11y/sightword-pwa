@@ -218,6 +218,15 @@ export function StudyPage({ settings, onSettingsChange, onSessionActiveChange }:
     });
   };
 
+  const handleAddBonusWords = async (delta = 20) => {
+    const nextTarget = Math.min(500, settings.dailyTarget + delta);
+    const updated = await updateSettings({ dailyTarget: nextTarget });
+    onSettingsChange(updated);
+    if (inSession) {
+      setInSession(false);
+    }
+  };
+
   const handleQuickSync = async () => {
     setSyncing(true);
     setSyncMsg('');
@@ -320,6 +329,15 @@ export function StudyPage({ settings, onSettingsChange, onSessionActiveChange }:
             </div>
 
             <div className="w-full max-w-xs space-y-2.5 pt-2">
+              {settings.dailyTarget < 500 && (
+                <button
+                  type="button"
+                  onClick={() => handleAddBonusWords(20)}
+                  className="w-full py-3 rounded-2xl bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold text-sm active:scale-[0.98]"
+                >
+                  再加练 +20 词（调至 {Math.min(500, settings.dailyTarget + 20)} 词）
+                </button>
+              )}
               {settings.githubToken && (
                 <button
                   type="button"
@@ -514,8 +532,12 @@ export function StudyPage({ settings, onSettingsChange, onSessionActiveChange }:
 
         <button
           type="button"
-          onClick={handleStartSession}
-          disabled={!plan || plan.queue.length === 0}
+          onClick={
+            plan && plan.queue.length > 0
+              ? handleStartSession
+              : () => handleAddBonusWords(20)
+          }
+          disabled={!plan || (plan.queue.length === 0 && settings.dailyTarget >= 500)}
           className="w-full py-4 rounded-2xl bg-slate-900 text-white font-semibold text-base flex items-center justify-center gap-2 shadow-md active:scale-[0.98] disabled:bg-emerald-600/80"
         >
           {plan && plan.queue.length > 0 ? (
@@ -523,10 +545,15 @@ export function StudyPage({ settings, onSettingsChange, onSessionActiveChange }:
               <Play className="w-5 h-5 fill-current" />
               <span>开始今日学习（余 {plan.queue.length} 词）</span>
             </>
+          ) : settings.dailyTarget < 500 ? (
+            <>
+              <Sparkles className="w-5 h-5" />
+              <span>今日已达标 · 再加练 +20 词</span>
+            </>
           ) : (
             <>
               <Sparkles className="w-5 h-5" />
-              <span>今日配额已全部完成</span>
+              <span>今日 500 词上限已全部完成</span>
             </>
           )}
         </button>

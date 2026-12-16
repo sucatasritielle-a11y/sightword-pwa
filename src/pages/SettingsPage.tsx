@@ -178,7 +178,7 @@ export function SettingsPage({ settings, onSettingsChange }: Props) {
           <input
             type="range"
             min={10}
-            max={150}
+            max={500}
             step={5}
             value={settings.dailyTarget}
             onChange={async (e) => {
@@ -187,6 +187,25 @@ export function SettingsPage({ settings, onSettingsChange }: Props) {
             }}
             className="w-full accent-emerald-600"
           />
+          <div className="flex flex-wrap gap-1.5 mt-2">
+            {[30, 50, 100, 200, 300].map((preset) => (
+              <button
+                key={preset}
+                type="button"
+                onClick={async () => {
+                  const updated = await updateSettings({ dailyTarget: preset });
+                  onSettingsChange(updated);
+                }}
+                className={`px-2.5 py-1 rounded-lg text-xs font-semibold ${
+                  settings.dailyTarget === preset
+                    ? 'bg-emerald-600 text-white'
+                    : 'bg-slate-100 text-slate-600'
+                }`}
+              >
+                {preset} 词
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="flex items-center justify-between text-xs">

@@ -1,16 +1,35 @@
 export type BookTag = 'CET4' | 'CET6' | 'CUSTOM';
 export type ActiveBook = 'CET4' | 'CET6' | 'ALL' | 'CUSTOM';
 export type Accent = 'us' | 'uk';
-export type StudyMode = 'intro' | 'word2img' | 'img2word' | 'word2sense';
-export type ReviewMode = 'word2img' | 'img2word' | 'word2sense';
+export type StudyMode = 'intro' | 'word2img' | 'img2word' | 'word2sense' | 'sense';
+export type ReviewMode = 'word2img' | 'img2word' | 'word2sense' | 'sense';
 export type SyncMode = 'direct' | 'proxy';
 export type RatingChoice = 'again' | 'hard' | 'good';
 export type FreqBand = 'high' | 'mid' | 'low';
-export type DrillOrder = 'fsrs' | 'frequency';
+export type DrillOrder = 'fsrs' | 'frequency' | 'sense';
 
 export interface WordSense {
   pos: string;
   en: string;
+}
+
+/**
+ * Curated "native-speaker sense card" (母语者词感卡).
+ * All fields are strictly English-only to keep the zero-Chinese constraint.
+ */
+export interface SenseContrast {
+  word: string;
+  note: string;
+}
+
+export interface SenseCard {
+  core: string; // one-line core feel: what a native speaker pictures in mind
+  visual?: string; // short stick-figure scene description
+  example?: string; // soul example grown from the picture
+  root?: string; // etymology / affix note
+  family?: string[]; // word family / derivatives
+  collocations?: string[]; // high-frequency chunks
+  contrast?: SenseContrast[]; // synonym discrimination
 }
 
 export interface BuiltinWord {
@@ -26,6 +45,7 @@ export interface BuiltinWord {
   source: 'word-atlas';
   freqRank?: number; // COCA rank, falling back to BNC; 0 = unranked
   freqBand?: FreqBand;
+  senseCard?: SenseCard; // curated sense card (only present for the 200 curated words)
 }
 
 export interface WordOverride {
@@ -61,6 +81,7 @@ export interface MergedWord {
   source: 'word-atlas' | 'custom';
   freqRank?: number;
   freqBand?: FreqBand;
+  senseCard?: SenseCard;
   imageUrl?: string;
   customImageDataUrl?: string;
   audioUsUrl?: string;

@@ -4,6 +4,7 @@ import type { Accent, MergedWord, StudyMode } from '../types';
 import { playWordAudio } from '../engine/audio';
 import { FREQ_BAND_LABEL } from '../engine/frequency';
 import type { SenseQuizOption } from '../engine/quiz';
+import { getSenseCardView, type SenseCardView } from '../engine/sense';
 import { WordImage } from './WordImage';
 
 interface Props {
@@ -66,6 +67,176 @@ function ClickableEnglishText({
   );
 }
 
+function matchesTargetForm(token: string, target: string): boolean {
+  const t = token.toLowerCase();
+  const w = target.toLowerCase();
+  if (!t || !w) return false;
+  if (t === w) return true;
+  if (t.startsWith(w)) return true; // acquired / acquiring / respects
+  const stem = w.length > 4 ? w.slice(0, -1) : w; // expose -> expos(ed/es/ing)
+  return stem.length >= 3 && t.startsWith(stem);
+}
+
+/** Example sentence with the target word highlighted and every other word tap-to-lookup. */
+function HighlightedExample({
+  text,
+  target,
+  onWordClick,
+}: {
+  text: string;
+  target: string;
+  onWordClick: (token: string) => void;
+}) {
+  const parts = text.split(/([A-Za-z][A-Za-z'-]*)/g);
+  return (
+    <>
+      {parts.map((part, idx) => {
+        if (!/^[A-Za-z][A-Za-z'-]*$/.test(part)) return <span key={idx}>{part}</span>;
+        if (matchesTargetForm(part, target)) {
+          return (
+            <span
+              key={idx}
+              className="font-semibold text-emerald-800 bg-emerald-100/80 rounded px-0.5"
+            >
+              {part}
+            </span>
+          );
+        }
+        if (part.length >= 3) {
+          return (
+            <button
+              key={idx}
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onWordClick(part);
+              }}
+              className="inline underline decoration-slate-300 decoration-dotted underline-offset-4 hover:decoration-emerald-500 hover:text-emerald-800 active:bg-emerald-100/80 rounded px-0.5 transition-colors"
+            >
+              {part}
+            </button>
+          );
+        }
+        return <span key={idx}>{part}</span>;
+      })}
+    </>
+  );
+}
+
+/** Six-element native-speaker sense card back (strictly English-only). */
+function SenseCardBack({
+  view,
+  word,
+  onWordLookup,
+}: {
+  view: SenseCardView;
+  word: MergedWord;
+  onWordLookup: (token: string) => void;
+}) {
+  return (
+    <div className="space-y-3">
+      {/* 1. Core feel: one line that cuts through the surface */}
+      <div className="rounded-2xl bg-emerald-50/80 border border-emerald-100 p-3.5 space-y-1.5">
+        <div className="flex items-center justify-between">
+          <span className="text-[11px] font-bold tracking-wider text-emerald-700">
+            核心词感 · CORE FEEL
+          </span>
+          <span
+            className={`text-[10px] px-1.5 py-0.5 rounded-full font-semibold ${
+              view.isCurated ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-600'
+            }`}
+          >
+            {view.isCurated ? '精编' : '基础释义'}
+          </span>
+        </div>
+        <p className="text-[15px] leading-relaxed font-medium text-emerald-950">
+          <ClickableEnglishText text={view.core} onWordClick={onWordLookup} />
+        </p>
+      </div>
+
+      {/* 2. Visual scene caption (image itself is rendered above) */}
+      {view.visual && (
+        <div className="rounded-2xl bg-[#F8F7F4] px-3.5 py-2.5 flex items-start gap-2">
+          <Eye className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+          <p className="text-xs leading-relaxed text-slate-600">
+            <span className="font-semibold text-slate-700">脑中画面：</span>
+            {view.visual}
+          </p>
+        </div>
+      )}
+
+      {/* 3. Soul example grown from the picture */}
+      {view.example && (
+        <div className="rounded-2xl bg-white border border-slate-200/80 p-3 space-y-1">
+          <div className="text-[11px] font-bold tracking-wider text-slate-400">
+            灵魂例句 · SOUL EXAMPLE
+          </div>
+          <p className="text-sm leading-relaxed text-slate-700">
+            <HighlightedExample text={view.example} target={word.word} onWordClick={onWordLookup} />
+          </p>
+        </div>
+      )}
+
+      {/* 4. Root & word family */}
+      {(view.root || view.family.length > 0) && (
+        <div className="rounded-2xl bg-white border border-slate-200/80 p-3 space-y-1.5">
+          <div className="text-[11px] font-bold tracking-wider text-slate-400">
+            词根 · 词族 · ROOT & FAMILY
+          </div>
+          {view.root && <p className="text-sm leading-relaxed text-slate-700">{view.root}</p>}
+          {view.family.length > 0 && (
+            <div className="flex flex-wrap gap-1.5">
+              {view.family.map((f, i) => (
+                <span
+                  key={i}
+                  className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs font-medium"
+                >
+                  {f}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* 5. High-frequency chunks */}
+      {view.collocations.length > 0 && (
+        <div className="rounded-2xl bg-white border border-slate-200/80 p-3 space-y-1.5">
+          <div className="text-[11px] font-bold tracking-wider text-slate-400">
+            高频搭配 · CHUNKS
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {view.collocations.map((c, i) => (
+              <span
+                key={i}
+                className="px-2.5 py-1 rounded-xl bg-amber-50 text-amber-900 text-xs font-medium"
+              >
+                {c}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* 6. Synonym contrast */}
+      {view.contrast.length > 0 && (
+        <div className="rounded-2xl bg-white border border-slate-200/80 p-3 space-y-1.5">
+          <div className="text-[11px] font-bold tracking-wider text-slate-400">
+            近义辨析 · CONTRAST
+          </div>
+          {view.contrast.map((c, i) => (
+            <p key={i} className="text-sm leading-relaxed text-slate-700">
+              <span className="font-semibold text-slate-900">{c.word}</span>
+              <span className="text-slate-400"> — </span>
+              {c.note}
+            </p>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function FlashCard({
   word,
   mode,
@@ -96,6 +267,8 @@ export function FlashCard({
   const ipa = accent === 'uk' ? word.uk || word.us : word.us || word.uk;
   const isIntro = mode === 'intro';
   const isSenseMode = mode === 'word2sense';
+  const isWordSense = mode === 'sense';
+  const senseView = isWordSense ? getSenseCardView(word) : null;
   const isSenseQuiz = isSenseMode && Boolean(senseQuiz && senseQuiz.length > 0);
   const isSenseLoading = isSenseMode && senseQuiz === undefined;
   const answered = isSenseQuiz && senseSelectedIdx !== null;
@@ -122,7 +295,9 @@ export function FlashCard({
               ? '纯图盲测 · 想出单词'
               : mode === 'word2sense'
                 ? '看词选义 · 选出英文释义'
-                : '看词想图 · 脑中浮现画面'}
+                : mode === 'sense'
+                  ? '母语者词感 · 核心词感卡'
+                  : '看词想图 · 脑中浮现画面'}
         </span>
         <div className="flex items-center gap-1.5">
           {word.books.slice(0, 2).map((b) => (
@@ -222,11 +397,15 @@ export function FlashCard({
         </div>
       )}
 
-      {/* WORD + IPA + AUDIO HEADER (shown in intro, word2img front, word2sense, or revealed back) */}
-      {(isIntro || mode === 'word2img' || mode === 'word2sense' || revealed) && (
+      {/* WORD + IPA + AUDIO HEADER (shown in intro, word2img front, word2sense, sense, or revealed back) */}
+      {(isIntro || mode === 'word2img' || mode === 'word2sense' || isWordSense || revealed) && (
         <div
           className={`flex flex-col items-center text-center ${
-            mode === 'word2img' && !revealed ? 'py-10' : 'pt-1'
+            mode === 'word2img' && !revealed
+              ? 'py-10'
+              : isWordSense && !revealed
+                ? 'pt-4 pb-1'
+                : 'pt-1'
           }`}
         >
           <h1 className="text-4xl font-bold tracking-tight text-slate-900">{word.word}</h1>
@@ -261,6 +440,19 @@ export function FlashCard({
             <div className="flex items-center gap-1 text-xs text-slate-400 mt-8">
               <Eye className="w-3.5 h-3.5" />
               <span>在脑中浮现画面后，点击卡片翻面核对</span>
+            </div>
+          )}
+
+          {/* SENSE MODE FRONT PROMPT: think in pictures, not in translation */}
+          {isWordSense && !revealed && (
+            <div className="w-full rounded-2xl bg-emerald-50/70 border border-emerald-100 px-3.5 py-3 text-center space-y-1.5 mt-4">
+              <p className="text-sm font-medium text-emerald-900">
+                先别想中文：这个词在你脑中唤起什么画面或感觉？
+              </p>
+              <div className="flex items-center justify-center gap-1 text-xs text-emerald-700/70">
+                <Eye className="w-3.5 h-3.5" />
+                <span>想好后点击卡片翻面，看母语者脑中的核心词感</span>
+              </div>
             </div>
           )}
         </div>
@@ -317,7 +509,14 @@ export function FlashCard({
       {/* BACK DETAILS: Strictly Zero-Chinese English-English definitions & examples (Tap-to-Lookup) */}
       {showFull && (
         <div className="border-t border-slate-100 pt-3.5 space-y-3">
-          {word.senses.length > 0 && (
+          {/* Sense mode: six-element native-speaker sense card */}
+          {isWordSense && senseView && (
+            <SenseCardBack view={senseView} word={word} onWordLookup={onWordLookup} />
+          )}
+
+          {/* Dictionary-style English senses & examples: always shown outside sense mode,
+              and kept as a fallback for sense cards that are not curated yet */}
+          {!(isWordSense && senseView?.isCurated) && word.senses.length > 0 && (
             <div className="space-y-1.5">
               {word.senses.map((s, i) => (
                 <p key={i} className="text-[15px] leading-relaxed text-slate-700">
@@ -332,7 +531,7 @@ export function FlashCard({
             </div>
           )}
 
-          {word.examples.length > 0 && (
+          {!(isWordSense && senseView?.isCurated) && word.examples.length > 0 && (
             <div className="rounded-2xl bg-[#F8F7F4] p-3 space-y-1.5">
               {word.examples.map((ex, i) => (
                 <p key={i} className="text-sm leading-relaxed text-slate-600">

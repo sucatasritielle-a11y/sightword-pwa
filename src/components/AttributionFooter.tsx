@@ -52,6 +52,9 @@ export function AttributionFooter() {
         </a>
         （MIT）。
       </p>
+      <p>
+        母语者词感卡（核心词感 / 脑中画面 / 灵魂例句 / 词根词族 / 高频搭配 / 近义辨析，200 词）为本项目自编原创内容，全英文零中文。
+      </p>
     </footer>
   );
 }

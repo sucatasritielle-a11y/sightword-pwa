@@ -1,0 +1,614 @@
+[
+  {
+    "word": "ability",
+    "core": "the power inside you to do something",
+    "visual": "a stick figure lifting a heavy stone above its head with steady arms",
+    "example": "Her ability to stay calm under pressure impressed everyone.",
+    "root": "Latin habilitas → skill, from habilis (able to hold)",
+    "family": ["able (adj.)", "unable (adj.)"],
+    "collocations": ["ability to do", "natural ability", "to the best of my ability"],
+    "contrast": [
+      { "word": "skill", "note": "skill is something you learn and practise; ability can be natural or learned" }
+    ]
+  },
+  {
+    "word": "advantage",
+    "core": "a position that puts you one step ahead",
+    "visual": "a stick figure standing on a higher rock, seeing farther down the road",
+    "example": "Starting early gives you a real advantage in exam preparation.",
+    "root": "Old French avant (before) → in front",
+    "family": ["advantageous (adj.)", "disadvantage (n.)"],
+    "collocations": ["take advantage of", "have an advantage over", "main advantage"],
+    "contrast": [
+      { "word": "benefit", "note": "benefit is a good effect you get; advantage is being in a better position than others" }
+    ]
+  },
+  {
+    "word": "analysis",
+    "core": "the act of breaking something down into its parts to see how it works",
+    "visual": "a stick figure taking a clock apart and laying every gear in a row",
+    "example": "Her analysis of the problem was clear and simple.",
+    "root": "ana- (up, apart) + lysis (loosening) → loosen apart",
+    "family": ["analyze (v.)", "analytical (adj.)"],
+    "collocations": ["careful analysis", "data analysis", "in the final analysis"],
+    "contrast": [
+      { "word": "summary", "note": "summary gives the short version; analysis takes it apart to show why and how" }
+    ]
+  },
+  {
+    "word": "attention",
+    "core": "the mind stretching toward something and staying on it",
+    "visual": "a stick figure leaning toward a candle flame, eyes fixed on it",
+    "example": "Pay attention to the small words, not just the long ones.",
+    "root": "at- (toward) + tendere (stretch) → stretch toward",
+    "family": ["attend (v.)", "attentive (adj.)"],
+    "collocations": ["pay attention to", "draw attention to", "full attention"],
+    "contrast": [
+      { "word": "focus", "note": "focus is the act of concentrating; attention is the mental energy you point at something" }
+    ]
+  },
+  {
+    "word": "attitude",
+    "core": "the way you stand toward something in your mind",
+    "visual": "a stick figure standing with arms crossed, then open, facing the same door",
+    "example": "A curious attitude makes hard words easier to remember.",
+    "root": "Latin aptitudo → fitness, from aptus (fit) → posture",
+    "family": ["attitude (n.)"],
+    "collocations": ["attitude toward", "positive attitude", "change your attitude"],
+    "contrast": [
+      { "word": "opinion", "note": "opinion is what you think about a fact; attitude is how you feel and tend to act toward it" }
+    ]
+  },
+  {
+    "word": "basis",
+    "core": "the base something stands on",
+    "visual": "a stick figure building a wall on a firm stone foundation",
+    "example": "The story is based on a real event, so it has a solid basis.",
+    "root": "Greek basis → step, pedestal",
+    "family": ["base (n.)", "basic (adj.)", "basically (adv.)"],
+    "collocations": ["on the basis of", "a solid basis", "on a daily basis"],
+    "contrast": [
+      { "word": "foundation", "note": "foundation is often physical or the starting layer; basis is the reason or ground a claim stands on" }
+    ]
+  },
+  {
+    "word": "behavior",
+    "core": "the way someone or something acts",
+    "visual": "a stick figure being watched while it shares its lunch with a classmate",
+    "example": "The teacher praised the students for their polite behavior.",
+    "root": "be- + have → the way one holds oneself",
+    "family": ["behave (v.)", "behavioral (adj.)"],
+    "collocations": ["good behavior", "human behavior", "change behavior"],
+    "contrast": [
+      { "word": "manner", "note": "manner is the way something is done; behavior is the way a person or animal acts over time" }
+    ]
+  },
+  {
+    "word": "benefit",
+    "core": "a good thing that comes to you from something",
+    "visual": "a stick figure receiving a basket of fruit from a tree it watered",
+    "example": "One benefit of reading aloud is better pronunciation.",
+    "root": "bene (well) + facere (do) → do well",
+    "family": ["benefit (v.)", "beneficial (adj.)"],
+    "collocations": ["benefit from", "health benefit", "for the benefit of"],
+    "contrast": [
+      { "word": "advantage", "note": "advantage is a better position against others; benefit is the good you receive" }
+    ]
+  },
+  {
+    "word": "challenge",
+    "core": "a difficult task that calls you out to try",
+    "visual": "a stick figure standing at the foot of a steep wall, looking up and cracking its knuckles",
+    "example": "Learning 30 words a day is a challenge, but it is doable.",
+    "root": "Old French chalenge → accusation, claim",
+    "family": ["challenge (v.)", "challenging (adj.)"],
+    "collocations": ["face a challenge", "a real challenge", "challenge someone to"],
+    "contrast": [
+      { "word": "difficulty", "note": "difficulty is how hard something is; challenge frames the hardness as a call to try" }
+    ]
+  },
+  {
+    "word": "chance",
+    "core": "the way things happen without a plan, or an opening that appears",
+    "visual": "a stick figure rolling a die and a door opening beside it at the same time",
+    "example": "There is a good chance the exam will be moved.",
+    "root": "Latin cadentia → falling of dice",
+    "family": ["chance (v.)", "chancy (adj.)"],
+    "collocations": ["by chance", "a chance to", "take a chance"],
+    "contrast": [
+      { "word": "opportunity", "note": "opportunity is a favourable opening you can use; chance also carries luck and uncertainty" }
+    ]
+  },
+  {
+    "word": "character",
+    "core": "the mark carved into a person or thing that makes it what it is",
+    "visual": "a stick figure carving a unique symbol into a wooden stamp",
+    "example": "The town has a quiet character that visitors love.",
+    "root": "Greek kharakter → engraved mark, stamp",
+    "family": ["characteristic (n.)", "characterize (v.)"],
+    "collocations": ["main character", "strong character", "in character"],
+    "contrast": [
+      { "word": "personality", "note": "personality is the social style you show; character is the deeper moral stamp of who you are" }
+    ]
+  },
+  {
+    "word": "choice",
+    "core": "the act of picking one from several",
+    "visual": "a stick figure standing before three doors and pointing at one",
+    "example": "You have a choice between two books.",
+    "root": "Old French chois → choice, from choisir (to choose)",
+    "family": ["choose (v.)"],
+    "collocations": ["make a choice", "have no choice", "a wide choice"],
+    "contrast": [
+      { "word": "option", "note": "option is one of the things you can pick; choice is the act of picking or the whole set" }
+    ]
+  },
+  {
+    "word": "concept",
+    "core": "a general idea held together in the mind",
+    "visual": "a stick figure holding a glowing shape in both hands, showing it to others",
+    "example": "The concept of direct connection is easy to say but hard to feel.",
+    "root": "con- (together) + capere (take) → take in together",
+    "family": ["conceptual (adj.)", "conceive (v.)"],
+    "collocations": ["basic concept", "the concept of", "grasp a concept"],
+    "contrast": [
+      { "word": "idea", "note": "idea can be a quick thought; concept is a formed, general idea used to understand a whole class of things" }
+    ]
+  },
+  {
+    "word": "condition",
+    "core": "the terms something must meet, or the state it is in",
+    "visual": "a stick figure checking boxes on a list before opening a gate",
+    "example": "The car is old, but it is still in good condition.",
+    "root": "con- (together) + dicere (say) → agree together, set terms",
+    "family": ["conditional (adj.)", "condition (v.)"],
+    "collocations": ["on condition that", "in good condition", "living conditions"],
+    "contrast": [
+      { "word": "situation", "note": "situation is what is happening around you; condition is the state something is in or the terms required" }
+    ]
+  },
+  {
+    "word": "conflict",
+    "core": "a striking together of two forces that will not give way",
+    "visual": "two stick figures pushing against opposite sides of the same door",
+    "example": "There is a conflict between the two schedules.",
+    "root": "con- (together) + fligere (strike) → strike together",
+    "family": ["conflicting (adj.)"],
+    "collocations": ["in conflict with", "resolve a conflict", "armed conflict"],
+    "contrast": [
+      { "word": "fight", "note": "fight can be physical or verbal; conflict is a clash of interests, ideas, or forces" }
+    ]
+  },
+  {
+    "word": "culture",
+    "core": "the way a group grows its shared habits, stories, and ways of living",
+    "visual": "a group of stick figures planting a garden together and passing tools down",
+    "example": "Learning a language is also learning its culture.",
+    "root": "Latin colere → till, cultivate",
+    "family": ["cultural (adj.)", "cultivate (v.)"],
+    "collocations": ["pop culture", "company culture", "culture shock"],
+    "contrast": [
+      { "word": "tradition", "note": "tradition is one handed-down practice; culture is the whole living system of habits and meanings" }
+    ]
+  },
+  {
+    "word": "decision",
+    "core": "the cutting off of other options so one path remains",
+    "visual": "a stick figure closing all but one door in a hallway",
+    "example": "It was a hard decision, but she chose the harder course.",
+    "root": "de- (off) + caedere (cut) → cutting off",
+    "family": ["decide (v.)", "decisive (adj.)"],
+    "collocations": ["make a decision", "final decision", "reach a decision"],
+    "contrast": [
+      { "word": "choice", "note": "choice is the set of options; decision is the act of settling it" }
+    ]
+  },
+  {
+    "word": "detail",
+    "core": "a small piece cut off from the whole picture",
+    "visual": "a stick figure looking through a magnifying glass at one tiny corner of a painting",
+    "example": "The devil is in the detail, so read every word.",
+    "root": "de- (off) + taillier (cut) → small piece cut off",
+    "family": ["detailed (adj.)", "in detail"],
+    "collocations": ["in detail", "small detail", "pay attention to detail"],
+    "contrast": [
+      { "word": "point", "note": "point is a single item in an argument; detail is a small part of a bigger picture" }
+    ]
+  },
+  {
+    "word": "development",
+    "core": "the step-by-step unwrapping of something into its full form",
+    "visual": "a stick figure unrolling a long scroll and watching a drawing grow",
+    "example": "The development of the app took three weeks.",
+    "root": "de- (un-) + voloper (wrap) → unwrapping",
+    "family": ["develop (v.)", "developmental (adj.)"],
+    "collocations": ["research and development", "child development", "steady development"],
+    "contrast": [
+      { "word": "growth", "note": "growth is getting bigger; development is getting more complete and complex" }
+    ]
+  },
+  {
+    "word": "difference",
+    "core": "the gap you see when two things are set apart",
+    "visual": "a stick figure holding two leaves side by side, pointing at the gap between them",
+    "example": "Can you hear the difference between these two sounds?",
+    "root": "dis- (apart) + ferre (carry) → carry apart",
+    "family": ["different (adj.)", "differ (v.)"],
+    "collocations": ["make a difference", "the difference between", "a big difference"],
+    "contrast": [
+      { "word": "gap", "note": "gap is a physical or measurable space; difference is any way two things are not the same" }
+    ]
+  },
+  {
+    "word": "effect",
+    "core": "the change that comes out of an action",
+    "visual": "a stick figure dropping a stone and watching rings spread across the pond",
+    "example": "The new rule had a good effect on attendance.",
+    "root": "ex- (out) + facere (do) → the thing done out",
+    "family": ["effective (adj.)", "effect (v.)"],
+    "collocations": ["have an effect on", "side effect", "in effect"],
+    "contrast": [
+      { "word": "affect", "note": "affect is the verb (to change); effect is the noun (the change itself)" }
+    ]
+  },
+  {
+    "word": "effort",
+    "core": "the force you push out to get something done",
+    "visual": "a stick figure pushing a heavy cart uphill, sweat flying",
+    "example": "It took real effort to finish the last ten words.",
+    "root": "Old French esforz → force, from Latin fortis (strong)",
+    "family": ["effortless (adj.)"],
+    "collocations": ["make an effort", "worth the effort", "a lot of effort"],
+    "contrast": [
+      { "word": "try", "note": "try is one attempt; effort is the force and energy you put in" }
+    ]
+  },
+  {
+    "word": "element",
+    "core": "one basic piece that everything else is built from",
+    "visual": "a stick figure placing one letter block into a row of blocks that spell a word",
+    "example": "Trust is the key element of a good friendship.",
+    "root": "Latin elementum → first principle, letter of the alphabet",
+    "family": ["elementary (adj.)", "elemental (adj.)"],
+    "collocations": ["key element", "an element of", "chemical element"],
+    "contrast": [
+      { "word": "part", "note": "part is any piece of a whole; element is a basic building piece that cannot easily be left out" }
+    ]
+  },
+  {
+    "word": "evidence",
+    "core": "what is clear enough to be seen, so you can believe it",
+    "visual": "a stick figure holding up a footprint under a lamp for the jury",
+    "example": "There is no evidence that the rule works.",
+    "root": "ex- (out) + videre (see) → clearly seen",
+    "family": ["evident (adj.)", "evidently (adv.)"],
+    "collocations": ["clear evidence", "evidence that", "lack of evidence"],
+    "contrast": [
+      { "word": "proof", "note": "proof settles the matter completely; evidence is any sign that points toward the truth" }
+    ]
+  },
+  {
+    "word": "experience",
+    "core": "what you go through and keep inside you",
+    "visual": "a stick figure walking through a door marked TRY and coming out with a new badge on its chest",
+    "example": "Travelling alone was a new experience for her.",
+    "root": "ex- (out) + periri (try, test) → try out thoroughly",
+    "family": ["experienced (adj.)", "experiment (n.)"],
+    "collocations": ["gain experience", "in my experience", "a learning experience"],
+    "contrast": [
+      { "word": "knowledge", "note": "knowledge is what you know; experience is what you have lived through and carry" }
+    ]
+  },
+  {
+    "word": "factor",
+    "core": "one thing that helps make a result happen",
+    "visual": "a stick figure turning one gear among several that together move a machine",
+    "example": "Sleep is a big factor in how well you remember.",
+    "root": "Latin factor → maker, doer, from facere (do)",
+    "family": ["factor (v.)", "factorize (v.)"],
+    "collocations": ["key factor", "a factor in", "risk factor"],
+    "contrast": [
+      { "word": "reason", "note": "reason explains why something happened; factor is one force among several that shapes the result" }
+    ]
+  },
+  {
+    "word": "feature",
+    "core": "a part of a face or thing that stands out as its shape",
+    "visual": "a stick figure tracing the shape of a face and pointing at the nose",
+    "example": "The best feature of this app is the sense card.",
+    "root": "Old French faiture → form, shape, from facere (make)",
+    "family": ["feature (v.)"],
+    "collocations": ["key feature", "a feature of", "feature film"],
+    "contrast": [
+      { "word": "characteristic", "note": "characteristic is a quality that describes someone; feature is a noticeable part of a thing or face" }
+    ]
+  },
+  {
+    "word": "figure",
+    "core": "the shape or number that something forms",
+    "visual": "a stick figure drawing a shape in the sand, then writing a number beside it",
+    "example": "The figure in the report shows sales rising.",
+    "root": "Latin figura → shape, form",
+    "family": ["figure (v.)", "figurative (adj.)"],
+    "collocations": ["figure out", "a key figure", "figure out how"],
+    "contrast": [
+      { "word": "number", "note": "number is a value; figure can be a number in a report, a shape, or an important person" }
+    ]
+  },
+  {
+    "word": "freedom",
+    "core": "the state of not being held back",
+    "visual": "a stick figure opening a cage and watching a bird fly out",
+    "example": "The internet gives students the freedom to learn anything.",
+    "root": "free + -dom (state of)",
+    "family": ["free (adj.)", "freely (adv.)"],
+    "collocations": ["freedom of speech", "freedom to do", "give someone freedom"],
+    "contrast": [
+      { "word": "right", "note": "right is something you are owed; freedom is the open space to act without being blocked" }
+    ]
+  },
+  {
+    "word": "goal",
+    "core": "the mark you aim at and run toward",
+    "visual": "a stick figure kicking a ball toward a goal on a field",
+    "example": "My goal this week is to review every word once.",
+    "root": "Old English gælan → hinder, limit; later boundary, end point",
+    "family": ["goalkeeper (n.)"],
+    "collocations": ["set a goal", "achieve a goal", "main goal"],
+    "contrast": [
+      { "word": "purpose", "note": "purpose is why you do something; goal is the specific point you aim to reach" }
+    ]
+  },
+  {
+    "word": "growth",
+    "core": "the slow getting bigger and stronger of something living",
+    "visual": "a stick figure measuring a small plant each morning as it climbs higher",
+    "example": "Daily reading supports steady growth in vocabulary.",
+    "root": "grow + -th (state of)",
+    "family": ["grow (v.)", "growing (adj.)"],
+    "collocations": ["economic growth", "personal growth", "steady growth"],
+    "contrast": [
+      { "word": "increase", "note": "increase is any rise in amount; growth is a living, developing rise" }
+    ]
+  },
+  {
+    "word": "impact",
+    "core": "the force of one thing hitting another and leaving a mark",
+    "visual": "a stick figure dropping a heavy ball into soft clay, leaving a deep dent",
+    "example": "The new method had a big impact on her test score.",
+    "root": "im- (in) + pangere (fasten, drive in) → driven in",
+    "family": ["impact (v.)", "impactful (adj.)"],
+    "collocations": ["have an impact on", "big impact", "environmental impact"],
+    "contrast": [
+      { "word": "effect", "note": "effect is any result; impact stresses a strong, direct hit" }
+    ]
+  },
+  {
+    "word": "industry",
+    "core": "the busy work of many hands making things or doing business",
+    "visual": "a stick figure looking across a row of factory chimneys and shops",
+    "example": "The tourism industry brings many jobs to the town.",
+    "root": "Latin industria → diligence, activity",
+    "family": ["industrial (adj.)", "industrious (adj.)"],
+    "collocations": ["heavy industry", "the film industry", "industry standard"],
+    "contrast": [
+      { "word": "business", "note": "business is one company or trade; industry is the whole field of making or selling one kind of thing" }
+    ]
+  },
+  {
+    "word": "interest",
+    "core": "the feeling of being drawn toward something, or a stake in it",
+    "visual": "a stick figure leaning forward toward a glowing book, eyes bright",
+    "example": "She has a strong interest in how memory works.",
+    "root": "Latin interesse → be between, matter to",
+    "family": ["interesting (adj.)", "interested (adj.)"],
+    "collocations": ["be interested in", "take an interest in", "in the interest of"],
+    "contrast": [
+      { "word": "hobby", "note": "hobby is an activity you do for fun; interest is the pull toward a topic or stake in it" }
+    ]
+  },
+  {
+    "word": "issue",
+    "core": "something that comes up and out into the open for people to deal with",
+    "visual": "a stick figure pulling a tangled thread out of a bag and holding it up",
+    "example": "The school raised an issue no one wanted to talk about.",
+    "root": "ex- (out) + ire (go) → go out, come forth",
+    "family": ["issue (v.)", "issuer (n.)"],
+    "collocations": ["raise an issue", "deal with an issue", "a key issue"],
+    "contrast": [
+      { "word": "problem", "note": "problem is something wrong that hurts you; issue is a topic that comes up and needs settling" }
+    ]
+  },
+  {
+    "word": "knowledge",
+    "core": "what you know and carry inside you",
+    "visual": "a stick figure holding a lantern that lights up a dark room",
+    "example": "Reading widely builds knowledge that no single textbook gives.",
+    "root": "know + -ledge → the state of knowing",
+    "family": ["know (v.)", "knowledgeable (adj.)"],
+    "collocations": ["general knowledge", "gain knowledge", "to my knowledge"],
+    "contrast": [
+      { "word": "information", "note": "information is facts outside you; knowledge is what you have taken in and understood" }
+    ]
+  },
+  {
+    "word": "loss",
+    "core": "the empty space left when something is gone",
+    "visual": "a stick figure holding an empty bowl where something used to be",
+    "example": "The loss of her notebook upset her for days.",
+    "root": "Old English los → destruction, loss",
+    "family": ["lose (v.)", "lost (adj.)"],
+    "collocations": ["memory loss", "a sense of loss", "weight loss"],
+    "contrast": [
+      { "word": "damage", "note": "damage is harm to a thing; loss is the state of no longer having it" }
+    ]
+  },
+  {
+    "word": "matter",
+    "core": "a subject that has weight and needs attention",
+    "visual": "a stick figure placing a heavy stone marked TOPIC on a table",
+    "example": "This is a serious matter, so let us talk it through.",
+    "root": "Latin materia → wood, substance, subject",
+    "family": ["matter (v.)", "material (n.)"],
+    "collocations": ["a serious matter", "no matter what", "as a matter of fact"],
+    "contrast": [
+      { "word": "thing", "note": "thing is any object or event; matter is a subject with weight or importance" }
+    ]
+  },
+  {
+    "word": "memory",
+    "core": "the store where your mind keeps what it has taken in",
+    "visual": "a stick figure filing a small glowing card into a drawer inside its head",
+    "example": "Pictures make a word stick in memory longer.",
+    "root": "Latin memoria → memory, from memor (mindful)",
+    "family": ["memorize (v.)", "memorable (adj.)"],
+    "collocations": ["in memory of", "good memory", "from memory"],
+    "contrast": [
+      { "word": "reminder", "note": "reminder is an outside cue; memory is the store inside you" }
+    ]
+  },
+  {
+    "word": "method",
+    "core": "a clear path you follow to get something done",
+    "visual": "a stick figure laying stepping stones across a stream in a neat row",
+    "example": "Flashcards are a simple method for building vocabulary.",
+    "root": "Greek methodos → a following after, a way of inquiry",
+    "family": ["methodical (adj.)", "methodology (n.)"],
+    "collocations": ["a simple method", "teaching method", "scientific method"],
+    "contrast": [
+      { "word": "way", "note": "way is general; method suggests a planned, repeatable path" }
+    ]
+  },
+  {
+    "word": "mind",
+    "core": "the part of you that sees, thinks, remembers, and decides",
+    "visual": "a stick figure with a small window in its head, light shining inside",
+    "example": "Keep an open mind when you meet a new word.",
+    "root": "Old English gemynd → memory, thought",
+    "family": ["mindful (adj.)", "mind (v.)"],
+    "collocations": ["keep in mind", "change your mind", "make up your mind"],
+    "contrast": [
+      { "word": "brain", "note": "brain is the physical organ; mind is the thinking and feeling side" }
+    ]
+  },
+  {
+    "word": "model",
+    "core": "a small copy or pattern used to understand or make the real thing",
+    "visual": "a stick figure holding a tiny wooden ship and turning it to study every side",
+    "example": "Think of this diagram as a model of how memory works.",
+    "root": "Latin modulus → small measure, pattern",
+    "family": ["model (v.)", "modelling (n.)"],
+    "collocations": ["role model", "a model of", "business model"],
+    "contrast": [
+      { "word": "example", "note": "example is one case that shows the rule; model is a simplified copy or pattern to follow" }
+    ]
+  },
+  {
+    "word": "movement",
+    "core": "the act of changing position or moving forward together",
+    "visual": "a stick figure taking one clear step forward, arrows following behind",
+    "example": "The slow movement of the clouds told us rain was near.",
+    "root": "move + -ment (result of)",
+    "family": ["move (v.)", "moving (adj.)"],
+    "collocations": ["social movement", "slow movement", "a movement toward"],
+    "contrast": [
+      { "word": "move", "note": "move is one act; movement is a continuing motion or an organised push for change" }
+    ]
+  },
+  {
+    "word": "nature",
+    "core": "the built-in way something is, or the living world around us",
+    "visual": "a stick figure watching a seed push through soil without anyone helping",
+    "example": "It is in the nature of memory to fade without review.",
+    "root": "Latin natura → birth, character, from nasci (be born)",
+    "family": ["natural (adj.)", "naturally (adv.)"],
+    "collocations": ["human nature", "in nature", "the laws of nature"],
+    "contrast": [
+      { "word": "character", "note": "character is the stamp of a person; nature is the inborn way something is" }
+    ]
+  },
+  {
+    "word": "opinion",
+    "core": "what you think about something after turning it over in your mind",
+    "visual": "a stick figure standing up and placing a card marked MY VIEW on the table",
+    "example": "In my opinion, pictures beat word lists.",
+    "root": "Latin opinio → belief, from opinari (think)",
+    "family": ["opinionated (adj.)"],
+    "collocations": ["in my opinion", "public opinion", "have an opinion on"],
+    "contrast": [
+      { "word": "fact", "note": "fact can be checked; opinion is a view held by a person" }
+    ]
+  },
+  {
+    "word": "opportunity",
+    "core": "an open door that lets you do something good",
+    "visual": "a stick figure seeing a door swing open at just the right moment and stepping in",
+    "example": "The trip was a rare opportunity to speak English all day.",
+    "root": "ob- (toward) + portus (harbor) → wind toward the harbor",
+    "family": ["opportune (adj.)", "opportunistic (adj.)"],
+    "collocations": ["a good opportunity", "take the opportunity to", "miss an opportunity"],
+    "contrast": [
+      { "word": "chance", "note": "chance adds luck and risk; opportunity stresses a favourable opening you can use" }
+    ]
+  },
+  {
+    "word": "option",
+    "core": "one of the choices set out in front of you",
+    "visual": "a stick figure looking at three plates on a table, each with a different dish",
+    "example": "You have two options: review first or learn new words first.",
+    "root": "Latin optio → free choice",
+    "family": ["optional (adj.)", "opt (v.)"],
+    "collocations": ["an option to", "have no option", "the best option"],
+    "contrast": [
+      { "word": "choice", "note": "option is one item in the list; choice is the act of picking or the whole range" }
+    ]
+  },
+  {
+    "word": "pattern",
+    "core": "a shape that repeats again and again",
+    "visual": "a stick figure looking at floor tiles and tracing the same shape over and over",
+    "example": "Notice the pattern: the same question word appears in every sentence.",
+    "root": "Latin patronus → model, example",
+    "family": ["patterned (adj.)"],
+    "collocations": ["a clear pattern", "pattern of behavior", "follow a pattern"],
+    "contrast": [
+      { "word": "habit", "note": "habit is something a person does repeatedly; pattern is the shape that repeats, in data, design, or behavior" }
+    ]
+  },
+  {
+    "word": "performance",
+    "core": "the carrying through of an action, often in front of others",
+    "visual": "a stick figure finishing a dance on stage as the audience claps",
+    "example": "Her performance on the test was much better this time.",
+    "root": "per- (through) + fournir (furnish) → carry out completely",
+    "family": ["perform (v.)", "performer (n.)"],
+    "collocations": ["good performance", "test performance", "live performance"],
+    "contrast": [
+      { "word": "result", "note": "result is the outcome; performance is how well the action was carried out" }
+    ]
+  },
+  {
+    "word": "period",
+    "core": "a stretch of time with a clear start and end, like a walk around a circle",
+    "visual": "a stick figure walking around a clock face and stopping at a marked point",
+    "example": "She studied for a short period, then took a walk.",
+    "root": "Greek periodos → a going around, cycle",
+    "family": ["periodic (adj.)", "periodically (adv.)"],
+    "collocations": ["a period of time", "short period", "over a period"],
+    "contrast": [
+      { "word": "time", "note": "time is the whole flow; period is a bounded piece of it" }
+    ]
+  },
+  {
+    "word": "possibility",
+    "core": "the state of something being able to happen",
+    "visual": "a stick figure holding a closed box with light leaking out of every crack",
+    "example": "There is a possibility that the exam date will change.",
+    "root": "poss- (able) + -ibility (state of) → state of being able",
+    "family": ["possible (adj.)", "possibly (adv.)"],
+    "collocations": ["a real possibility", "the possibility of", "rule out the possibility"],
+    "contrast": [
+      { "word": "chance", "note": "chance can be about luck or probability; possibility simply says it can happen" }
+    ]
+  }
+]

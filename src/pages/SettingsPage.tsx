@@ -215,6 +215,7 @@ export function SettingsPage({ settings, onSettingsChange }: Props) {
               [
                 ['fsrs', '智能复习'],
                 ['frequency', '词频顺序'],
+                ['sense', '母语者词感'],
               ] as const
             ).map(([mode, label]) => (
               <button
@@ -236,9 +237,13 @@ export function SettingsPage({ settings, onSettingsChange }: Props) {
           </div>
         </div>
 
-        {settings.drillOrder === 'frequency' && (
+        {(settings.drillOrder === 'frequency' || settings.drillOrder === 'sense') && (
           <label className="flex items-center justify-between text-xs cursor-pointer">
-            <span className="text-slate-600">词频模式跳过 CEFR A1 基础词</span>
+            <span className="text-slate-600">
+              {settings.drillOrder === 'sense'
+                ? '词感模式回退阶段跳过 CEFR A1 基础词'
+                : '词频模式跳过 CEFR A1 基础词'}
+            </span>
             <input
               type="checkbox"
               checked={settings.skipBasicA1}

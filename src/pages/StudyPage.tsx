@@ -15,9 +15,11 @@ import {
   getFrequencyBandStats,
   getMergedWord,
   getMergedWords,
+  getSenseCardStats,
   safeDbWrite,
   updateSettings,
   type FrequencyBandStat,
+  type SenseCardStat,
 } from '../db/database';
 import { playWordAudio, stopAudio, unlockAudioGesture } from '../engine/audio';
 import { FREQ_BAND_LABEL } from '../engine/frequency';
@@ -60,6 +62,7 @@ const BOOK_OPTIONS: { value: ActiveBook; label: string }[] = [
 
 export function StudyPage({ settings, onSettingsChange, onSessionActiveChange }: Props) {
   const [plan, setPlan] = useState<DailyPlanResult | null>(null);
+  const [planLoading, setPlanLoading] = useState(true);
   const [queue, setQueue] = useState<QueueItem[]>([]);
   const [stats, setStats] = useState<DailyStats | null>(null);
   const [wordMap, setWordMap] = useState<Map<string, MergedWord>>(new Map());
@@ -75,42 +78,55 @@ export function StudyPage({ settings, onSettingsChange, onSessionActiveChange }:
   const [syncMsg, setSyncMsg] = useState<string>('');
   const [syncing, setSyncing] = useState(false);
   const [bandStats, setBandStats] = useState<FrequencyBandStat[] | null>(null);
+  const [senseStats, setSenseStats] = useState<SenseCardStat | null>(null);
   const [senseQuiz, setSenseQuiz] = useState<SenseQuizOption[] | undefined>(undefined);
   const [senseQuizWordId, setSenseQuizWordId] = useState<string | null>(null);
   const [senseSelectedIdx, setSenseSelectedIdx] = useState<number | null>(null);
 
   const loadPlan = useCallback(async () => {
-    const res = await buildDailyPlan(settings.activeBook, settings.dailyTarget, new Date(), {
-      drillOrder: settings.drillOrder,
-      skipBasicA1: settings.skipBasicA1,
-    });
-    setPlan(res);
-    setQueue(res.queue);
-    setStats(res.stats);
+    setPlanLoading(true);
+    try {
+      const res = await buildDailyPlan(settings.activeBook, settings.dailyTarget, new Date(), {
+        drillOrder: settings.drillOrder,
+        skipBasicA1: settings.skipBasicA1,
+      });
+      setPlan(res);
+      setQueue(res.queue);
+      setStats(res.stats);
 
-    if (settings.drillOrder === 'frequency') {
-      const statsRes = await getFrequencyBandStats(settings.activeBook, settings.skipBasicA1);
-      setBandStats(statsRes);
-    } else {
-      setBandStats(null);
-    }
+      if (settings.drillOrder === 'frequency') {
+        const statsRes = await getFrequencyBandStats(settings.activeBook, settings.skipBasicA1);
+        setBandStats(statsRes);
+      } else {
+        setBandStats(null);
+      }
 
-    const uniqueIds = Array.from(new Set(res.queue.map((q) => q.wordId)));
-    const merged = await getMergedWords(uniqueIds);
-    const map = new Map(merged.map((w) => [w.id, w]));
-    setWordMap(map);
+      if (settings.drillOrder === 'sense') {
+        const senseRes = await getSenseCardStats(settings.activeBook);
+        setSenseStats(senseRes);
+      } else {
+        setSenseStats(null);
+      }
 
-    // Warm the quiz distractor pool in the background so word->sense cards open instantly
-    loadQuizPool().catch(() => {});
+      const uniqueIds = Array.from(new Set(res.queue.map((q) => q.wordId)));
+      const merged = await getMergedWords(uniqueIds);
+      const map = new Map(merged.map((w) => [w.id, w]));
+      setWordMap(map);
 
-    // Silent background pre-caching of today's queue (<= ~1.1MB for 30 words)
-    if (merged.length > 0) {
-      setPrefetchProgress({ done: 0, total: merged.length });
-      prefetchMediaForWords(merged, settings.accent, settings.mediaBaseUrl, (done, total) => {
-        setPrefetchProgress({ done, total });
-      }).catch(() => {});
-    } else {
-      setPrefetchProgress({ done: 0, total: 0 });
+      // Warm the quiz distractor pool in the background so word->sense cards open instantly
+      loadQuizPool().catch(() => {});
+
+      // Silent background pre-caching of today's queue (<= ~1.1MB for 30 words)
+      if (merged.length > 0) {
+        setPrefetchProgress({ done: 0, total: merged.length });
+        prefetchMediaForWords(merged, settings.accent, settings.mediaBaseUrl, (done, total) => {
+          setPrefetchProgress({ done, total });
+        }).catch(() => {});
+      } else {
+        setPrefetchProgress({ done: 0, total: 0 });
+      }
+    } finally {
+      setPlanLoading(false);
     }
   }, [
     settings.activeBook,
@@ -500,7 +516,7 @@ export function StudyPage({ settings, onSettingsChange, onSessionActiveChange }:
                   onClick={handleReveal}
                   className="w-full py-4 rounded-2xl bg-slate-900 text-white font-semibold text-base shadow-sm active:scale-[0.98]"
                 >
-                  翻面核对
+                  {currentItem.mode === 'sense' ? '翻面看核心词感' : '翻面核对'}
                 </button>
               ) : (
                 <div className="space-y-1.5">
@@ -561,6 +577,7 @@ export function StudyPage({ settings, onSettingsChange, onSessionActiveChange }:
       ? Math.floor((Date.now() - settings.lastBackupAt) / (24 * 60 * 60 * 1000))
       : -1;
   const isFrequencyMode = settings.drillOrder === 'frequency';
+  const isSenseDrill = settings.drillOrder === 'sense';
   const currentBand = bandStats?.find((b) => b.learned < b.total)?.band ?? null;
 
   return (
@@ -608,12 +625,13 @@ export function StudyPage({ settings, onSettingsChange, onSessionActiveChange }:
         })}
       </div>
 
-      {/* Drill Order Switcher: smart FSRS vs frequency-ordered */}
-      <div className="grid grid-cols-2 gap-1.5 bg-slate-200/60 p-1 rounded-2xl">
+      {/* Drill Order Switcher: smart FSRS vs frequency-ordered vs native-speaker sense */}
+      <div className="grid grid-cols-3 gap-1.5 bg-slate-200/60 p-1 rounded-2xl">
         {(
           [
             ['fsrs', '智能复习', 'FSRS 到期优先'],
             ['frequency', '词频顺序', '高频 → 中频 → 低频'],
+            ['sense', '母语者词感', '核心词感六要素'],
           ] as [DrillOrder, string, string][]
         ).map(([value, label, sub]) => {
           const active = settings.drillOrder === value;
@@ -626,7 +644,7 @@ export function StudyPage({ settings, onSettingsChange, onSessionActiveChange }:
                 const updated = await updateSettings({ drillOrder: value });
                 onSettingsChange(updated);
               }}
-              className={`py-2 rounded-xl text-center transition-all ${
+              className={`py-2 px-1 rounded-xl text-center transition-all ${
                 active
                   ? 'bg-white text-slate-900 shadow-sm'
                   : 'text-slate-500 hover:text-slate-700'
@@ -725,12 +743,64 @@ export function StudyPage({ settings, onSettingsChange, onSessionActiveChange }:
         </section>
       )}
 
+      {/* Native-speaker Sense Mode Panel: six elements + curated coverage */}
+      {isSenseDrill && (
+        <section className="rounded-3xl bg-white p-4 border border-slate-200/70 space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <div>
+              <div className="text-xs font-medium text-slate-400">母语者词感模式</div>
+              <div className="text-sm font-bold text-slate-900 mt-0.5">
+                单词 → 核心词感（意象）→ 本能反应
+              </div>
+            </div>
+            <span className="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-semibold border border-emerald-200 shrink-0">
+              精编 {senseStats?.learned ?? 0}/{senseStats?.total ?? 0}
+            </span>
+          </div>
+
+          <div className="h-1.5 rounded-full bg-slate-200/80 overflow-hidden">
+            <div
+              className="h-full rounded-full bg-emerald-500 transition-all duration-300"
+              style={{
+                width: `${
+                  senseStats && senseStats.total > 0
+                    ? Math.round((senseStats.learned / senseStats.total) * 100)
+                    : 0
+                }%`,
+              }}
+            />
+          </div>
+
+          <div className="flex flex-wrap gap-1.5">
+            {['核心词感', '视觉图示', '灵魂例句', '词根词族', '高频搭配', '近义辨析'].map((tag) => (
+              <span
+                key={tag}
+                className="px-2 py-0.5 rounded-full bg-[#F8F7F4] text-slate-600 text-[11px] font-medium"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+
+          <p className="text-[11px] text-slate-400 leading-relaxed">
+            {senseStats && senseStats.total > 0 && senseStats.learned >= senseStats.total
+              ? '精编词感卡已全部学过，新词按词频顺序接续全库；到期复习仍用词感卡。'
+              : '新词优先取「精编词感」词（按词频），学完自动按词频顺序接续全库；到期复习同样用词感卡，FSRS 照常记录。'}
+            全英文零中文，随时可切回智能复习或词频顺序，进度互通。
+          </p>
+        </section>
+      )}
+
       {/* Main Daily Quota Card */}
       <section className="rounded-3xl bg-white p-6 shadow-[0_8px_30px_rgb(15,23,42,0.05)] border border-slate-200/70 space-y-5">
         <div className="flex items-center justify-between">
           <div>
             <div className="text-xs font-medium text-slate-400">
-              {isFrequencyMode ? '今日总量封顶（词频顺序）' : '今日总量封顶（复习优先）'}
+              {isSenseDrill
+                ? '今日总量封顶（母语者词感）'
+                : isFrequencyMode
+                  ? '今日总量封顶（词频顺序）'
+                  : '今日总量封顶（复习优先）'}
             </div>
             <div className="flex items-baseline gap-2 mt-1">
               <span className="text-4xl font-bold text-slate-900">{plan?.doneCount ?? 0}</span>
@@ -753,7 +823,11 @@ export function StudyPage({ settings, onSettingsChange, onSessionActiveChange }:
           </div>
           <div className="rounded-2xl bg-[#F8F7F4] p-3.5">
             <div className="text-xs text-slate-500">
-              {isFrequencyMode ? '待新学（按词频顺序）' : '待新学（剩余配额）'}
+              {isSenseDrill
+                ? '待新学（词感精编优先）'
+                : isFrequencyMode
+                  ? '待新学（按词频顺序）'
+                  : '待新学（剩余配额）'}
             </div>
             <div className="text-2xl font-bold text-emerald-700 mt-1">
               {plan?.newCountInQueue ?? 0}
@@ -768,10 +842,15 @@ export function StudyPage({ settings, onSettingsChange, onSessionActiveChange }:
               ? handleStartSession
               : () => handleAddBonusWords(20)
           }
-          disabled={!plan || (plan.queue.length === 0 && settings.dailyTarget >= 500)}
+          disabled={planLoading || !plan || (plan.queue.length === 0 && settings.dailyTarget >= 500)}
           className="w-full py-4 rounded-2xl bg-slate-900 text-white font-semibold text-base flex items-center justify-center gap-2 shadow-md active:scale-[0.98] disabled:bg-emerald-600/80"
         >
-          {plan && plan.queue.length > 0 ? (
+          {planLoading ? (
+            <>
+              <Sparkles className="w-5 h-5" />
+              <span>正在准备今日队列…</span>
+            </>
+          ) : plan && plan.queue.length > 0 ? (
             <>
               <Play className="w-5 h-5 fill-current" />
               <span>开始今日学习（余 {plan.queue.length} 词）</span>

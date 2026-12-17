@@ -19,6 +19,7 @@ import type {
 } from '../types';
 import { endOfStudyDay, getStudyDate } from './studyDate';
 import { pickNewWordsByFrequency, type FrequencyCandidate } from './frequency';
+import { pickNewWordsBySense } from './sense';
 
 // Explicitly disable short-term minute steps so Hard/Good always schedule >= 1 day
 // and never fight with our in-session consolidation queue.
@@ -60,6 +61,7 @@ export function deserializeCard(raw: SerializedFsrsCard): Card {
 
 export function nextReviewMode(lastMode?: ReviewMode): ReviewMode {
   // 3-mode rotation: word2img -> img2word -> word2sense -> word2img
+  // ('sense' belongs to the sense drill mode; switching back restarts at word2img)
   if (lastMode === 'word2img') return 'img2word';
   if (lastMode === 'img2word') return 'word2sense';
   return 'word2img';
@@ -90,6 +92,8 @@ export interface DailyPlanOptions {
  *   3. Fill remaining quota with unseen new words
  *      - drillOrder 'fsrs': existing key order (review-first smart mode)
  *      - drillOrder 'frequency': strict high -> mid -> low band, COCA/BNC rank ascending
+ *      - drillOrder 'sense': curated sense-card words first, then frequency order
+ *      - in 'sense' mode every card (new + review + retry) is presented as a sense card
  */
 export async function buildDailyPlan(
   activeBook: ActiveBook,
@@ -99,6 +103,7 @@ export async function buildDailyPlan(
 ): Promise<DailyPlanResult> {
   const drillOrder: DrillOrder = options.drillOrder ?? 'fsrs';
   const skipBasicA1 = options.skipBasicA1 ?? false;
+  const senseMode = drillOrder === 'sense';
   const today = getStudyDate(now);
   const cutoffTs = endOfStudyDay(today);
   const stats = await getOrCreateDailyStats(today, dailyTarget);
@@ -114,7 +119,7 @@ export async function buildDailyPlan(
   const pendingProgress = await db.progress.bulkGet(pendingMerged.map((w) => w.id));
   const pendingQueue: QueueItem[] = pendingMerged.map((w, idx) => ({
     wordId: w.id,
-    mode: nextReviewMode(pendingProgress[idx]?.lastMode),
+    mode: senseMode ? 'sense' : nextReviewMode(pendingProgress[idx]?.lastMode),
     isNew: (pendingProgress[idx]?.card.reps ?? 0) <= 1,
     isConsolidation: true,
   }));
@@ -130,7 +135,7 @@ export async function buildDailyPlan(
   const selectedDue = eligibleDue.slice(0, remainingQuota);
   const reviewQueue: QueueItem[] = selectedDue.map((p) => ({
     wordId: p.wordId,
-    mode: nextReviewMode(p.lastMode),
+    mode: senseMode ? 'sense' : nextReviewMode(p.lastMode),
     isNew: false,
     isConsolidation: false,
   }));
@@ -143,7 +148,7 @@ export async function buildDailyPlan(
       (await db.progress.toCollection().primaryKeys()) as string[]
     );
     let candidateNewIds: string[] = [];
-    if (drillOrder === 'frequency') {
+    if (drillOrder === 'frequency' || senseMode) {
       const unlearnedIds: string[] = [];
       for (const id of bookWordIdSet) {
         if (!learnedKeys.has(id) && !occupiedSet.has(id)) unlearnedIds.push(id);
@@ -162,7 +167,15 @@ export async function buildDailyPlan(
           cefr: override?.cefr ?? builtin?.cefr ?? '',
         };
       });
-      candidateNewIds = pickNewWordsByFrequency(candidates, newQuota, { skipBasicA1 });
+      if (senseMode) {
+        const senseCandidates = candidates.map((c, idx) => ({
+          ...c,
+          hasSenseCard: Boolean(builtins[idx]?.senseCard?.core),
+        }));
+        candidateNewIds = pickNewWordsBySense(senseCandidates, newQuota, { skipBasicA1 });
+      } else {
+        candidateNewIds = pickNewWordsByFrequency(candidates, newQuota, { skipBasicA1 });
+      }
     } else {
       for (const id of bookWordIdSet) {
         if (!learnedKeys.has(id) && !occupiedSet.has(id)) {
@@ -174,7 +187,7 @@ export async function buildDailyPlan(
     for (const id of candidateNewIds) {
       newQueue.push({
         wordId: id,
-        mode: 'intro',
+        mode: senseMode ? 'sense' : 'intro',
         isNew: true,
         isConsolidation: false,
       });
@@ -312,7 +325,13 @@ export async function submitCardRating(
     const retryItem: QueueItem = {
       wordId: head.wordId,
       // A missed sense quiz is re-tested with the same quiz type so word->meaning sticks.
-      mode: modeForRecord === 'word2sense' ? 'word2sense' : nextReviewMode(modeForRecord),
+      // A missed sense card stays a sense card for the same reason.
+      mode:
+        head.mode === 'sense'
+          ? 'sense'
+          : modeForRecord === 'word2sense'
+            ? 'word2sense'
+            : nextReviewMode(modeForRecord),
       isNew: head.isNew,
       isConsolidation: true,
     };

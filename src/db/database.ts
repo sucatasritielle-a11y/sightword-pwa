@@ -12,7 +12,7 @@ import type {
 import { getStudyDate } from '../engine/studyDate';
 import { bandOfRank, FREQ_BANDS, isBasicA1 } from '../engine/frequency';
 
-export const CURRENT_SEED_VERSION = 2;
+export const CURRENT_SEED_VERSION = 3;
 
 export const DEFAULT_SETTINGS: AppSettings = {
   dailyTarget: 30,
@@ -173,6 +173,7 @@ export function mergeWord(
     source: base.source,
     freqRank: base.freqRank,
     freqBand: base.freqBand,
+    senseCard: base.senseCard,
     imageUrl: override?.imageUrl,
     customImageDataUrl: override?.customImageDataUrl,
     audioUsUrl: override?.audioUsUrl,
@@ -280,6 +281,32 @@ export async function getFrequencyBandStats(
   }
 
   return FREQ_BANDS.map((band) => stats[band]);
+}
+
+export interface SenseCardStat {
+  total: number;
+  learned: number;
+}
+
+/**
+ * Coverage of curated sense cards inside the active book:
+ * `total` = words carrying a curated sense card, `learned` = those already studied.
+ */
+export async function getSenseCardStats(activeBook: ActiveBook): Promise<SenseCardStat> {
+  const ids = await getBookWordIds(activeBook);
+  const [builtins, progressKeys] = await Promise.all([
+    db.words.bulkGet(ids),
+    db.progress.toCollection().primaryKeys(),
+  ]);
+  const learnedSet = new Set(progressKeys as string[]);
+  let total = 0;
+  let learned = 0;
+  for (let i = 0; i < ids.length; i++) {
+    if (!builtins[i]?.senseCard?.core) continue;
+    total++;
+    if (learnedSet.has(ids[i])) learned++;
+  }
+  return { total, learned };
 }
 
 export async function getOrCreateDailyStats(

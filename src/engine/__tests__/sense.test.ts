@@ -8,19 +8,19 @@ import {
   pickNewWordsBySense,
   type SenseCandidate,
 } from '../sense';
-import { buildDailyPlan, computeNextProgress, submitCardRating } from '../scheduler';
+import { buildDailyPlan, computeNextProgress, nextReviewMode, submitCardRating } from '../scheduler';
 import { db } from '../../db/database';
 import type { BuiltinWord, DailyStats, QueueItem } from '../../types';
 
 describe('sense card view model', () => {
-  it('picks the shortest English sense as the fallback core', () => {
+  it('uses the primary (first non-empty) English sense as the fallback core', () => {
     expect(
       pickFallbackCore([
-        { pos: 'n.', en: 'A very long definition that goes on and on with many extra words.' },
-        { pos: 'n.', en: 'A short core.' },
-        { pos: 'v.', en: 'Another longer one here.' },
+        { pos: 'n.', en: '  ' },
+        { pos: 'n.', en: 'The main meaning of the word, even if it is longer.' },
+        { pos: 'n.', en: 'A short side-sense.' },
       ])
-    ).toBe('A short core.');
+    ).toBe('The main meaning of the word, even if it is longer.');
     expect(pickFallbackCore([])).toBe('');
   });
 
@@ -47,11 +47,14 @@ describe('sense card view model', () => {
     expect(curated.contrast).toEqual([{ word: 'get', note: 'get is instant' }]);
 
     const fallback = getSenseCardView({
-      senses: [{ pos: 'n.', en: 'A long sense that keeps going.' }, { pos: 'n.', en: 'Short sense.' }],
+      senses: [
+        { pos: 'n.', en: 'The primary meaning of the word.' },
+        { pos: 'n.', en: 'Short side sense.' },
+      ],
       examples: ['An example sentence.'],
     });
     expect(fallback.isCurated).toBe(false);
-    expect(fallback.core).toBe('Short sense.');
+    expect(fallback.core).toBe('The primary meaning of the word.');
     expect(fallback.example).toBe('An example sentence.');
     expect(fallback.visual).toBe('');
     expect(fallback.collocations).toEqual([]);
@@ -150,6 +153,29 @@ describe('scheduler in sense drill mode', () => {
     expect(plan.queue[1].mode).toBe('sense');
   });
 
+  it('restores pendingAgain words as sense cards and rotates back to word2img when leaving sense mode', async () => {
+    await db.words.bulkPut([makeWord('missed', { freqRank: 20 })]);
+    const prev = computeNextProgress('missed', undefined, 'again', 'sense', new Date(2026, 11, 1));
+    await db.progress.put(prev);
+    await db.dailyStats.put({
+      date: '2026-12-17',
+      reviewedIds: [],
+      newLearnedIds: [],
+      pendingAgainIds: ['missed'],
+      targetSnapshot: 30,
+    });
+
+    const plan = await buildDailyPlan('ALL', 5, now, { drillOrder: 'sense' });
+    expect(plan.queue[0]).toMatchObject({
+      wordId: 'missed',
+      mode: 'sense',
+      isConsolidation: true,
+    });
+    expect(nextReviewMode('sense')).toBe('word2img');
+    expect(nextReviewMode('word2img')).toBe('img2word');
+    expect(nextReviewMode('img2word')).toBe('word2sense');
+  });
+
   it('re-queues a missed sense card as the same sense mode and records lastMode', async () => {
     await db.words.bulkPut([makeWord('focusword')]);
     const queue: QueueItem[] = [
@@ -191,22 +217,28 @@ describe('curated sense card dataset', () => {
   const bank: BuiltinWord[] = JSON.parse(fs.readFileSync(bankPath, 'utf8'));
   const curated = bank.filter((w) => w.senseCard && w.senseCard.core);
 
-  it('ships 200 unique curated cards, all English-only', () => {
+  it('ships 200 unique curated cards with all six elements, all English-only', () => {
     expect(curated.length).toBe(200);
-    const cjk = /[\u4e00-\u9fff]/;
+    expect(new Set(curated.map((w) => w.id)).size).toBe(200);
+    const cjk = /[\u3000-\u303f\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff00-\uffef]/;
     for (const w of curated) {
       const sc = w.senseCard!;
       expect(sc.core.trim().length, w.id).toBeGreaterThan(8);
       expect(sc.visual && sc.visual.trim().length, w.id).toBeGreaterThan(5);
       expect(sc.example && sc.example.trim().length, w.id).toBeGreaterThan(8);
+      expect(sc.root && sc.root.trim().length, w.id).toBeGreaterThan(3);
+      expect((sc.family || []).length, w.id).toBeGreaterThan(0);
       expect((sc.collocations || []).length, w.id).toBeGreaterThan(0);
       expect((sc.contrast || []).length, w.id).toBeGreaterThan(0);
+      for (const c of sc.contrast || []) {
+        expect(c.word.toLowerCase(), w.id).not.toBe(w.id);
+      }
       expect(cjk.test(JSON.stringify(sc)), w.id).toBe(false);
     }
   });
 
   it('keeps the whole word bank zero-Chinese', () => {
     const raw = fs.readFileSync(bankPath, 'utf8');
-    expect((raw.match(/[\u4e00-\u9fff]/g) || []).length).toBe(0);
+    expect((raw.match(/[\u3000-\u303f\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff00-\uffef]/g) || []).length).toBe(0);
   });
 });

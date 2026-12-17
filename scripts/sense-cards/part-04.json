@@ -5,10 +5,20 @@
     "visual": "a stick figure holding a lever that lifts a huge stone",
     "example": "Words have the power to change how you see things.",
     "root": "Latin posse (be able) → ability",
-    "family": ["powerful (adj.)", "powerless (adj.)"],
-    "collocations": ["the power to do", "in power", "brain power"],
+    "family": [
+      "powerful (adj.)",
+      "powerless (adj.)"
+    ],
+    "collocations": [
+      "the power to do",
+      "in power",
+      "brain power"
+    ],
     "contrast": [
-      { "word": "strength", "note": "strength is physical force or inner toughness; power is the ability to make things happen" }
+      {
+        "word": "strength",
+        "note": "strength is physical force or inner toughness; power is the ability to make things happen"
+      }
     ]
   },
   {
@@ -17,10 +27,20 @@
     "visual": "a stick figure stepping into a room and everyone turning to look",
     "example": "Her calm presence made the whole group feel safer.",
     "root": "pre- (before) + esse (be) → being before",
-    "family": ["present (adj.)", "present (n.)"],
-    "collocations": ["in the presence of", "strong presence", "presence of mind"],
+    "family": [
+      "present (adj.)",
+      "present (n.)"
+    ],
+    "collocations": [
+      "in the presence of",
+      "strong presence",
+      "presence of mind"
+    ],
     "contrast": [
-      { "word": "existence", "note": "existence just says it is real; presence says it is here and felt" }
+      {
+        "word": "existence",
+        "note": "existence just says it is real; presence says it is here and felt"
+      }
     ]
   },
   {
@@ -29,10 +49,20 @@
     "visual": "a stick figure holding up a ceiling that keeps pressing down on its shoulders",
     "example": "Under exam pressure, she still kept her daily review going.",
     "root": "Latin premere (press) + -ure → pressing",
-    "family": ["press (v.)", "pressurize (v.)"],
-    "collocations": ["under pressure", "peer pressure", "put pressure on"],
+    "family": [
+      "press (v.)",
+      "pressurize (v.)"
+    ],
+    "collocations": [
+      "under pressure",
+      "peer pressure",
+      "put pressure on"
+    ],
     "contrast": [
-      { "word": "stress", "note": "stress is the strain you feel inside; pressure is the push coming from outside" }
+      {
+        "word": "stress",
+        "note": "stress is the strain you feel inside; pressure is the push coming from outside"
+      }
     ]
   },
   {
@@ -41,22 +71,42 @@
     "visual": "a stick figure walking along a conveyor belt from raw clay to a finished bowl",
     "example": "Learning a word is a process, not a single click.",
     "root": "pro- (forward) + cedere (go) → go forward",
-    "family": ["process (v.)", "processing (n.)"],
-    "collocations": ["in the process of", "a long process", "learning process"],
+    "family": [
+      "process (v.)",
+      "processing (n.)"
+    ],
+    "collocations": [
+      "in the process of",
+      "a long process",
+      "learning process"
+    ],
     "contrast": [
-      { "word": "procedure", "note": "procedure is the set of fixed steps; process is the whole moving course of something" }
+      {
+        "word": "procedure",
+        "note": "procedure is the set of fixed steps; process is the whole moving course of something"
+      }
     ]
   },
   {
     "word": "purpose",
     "core": "the reason you point yourself toward something",
     "visual": "a stick figure aiming an arrow at a target with a clear reason written on it",
-    "example": "The purpose of this mode is to build a direct feel for words.",
+    "example": "The purpose of the survey is to find out how students revise.",
     "root": "Old French porposer → put forth, propose",
-    "family": ["purposeful (adj.)", "purposely (adv.)"],
-    "collocations": ["on purpose", "the purpose of", "for the purpose of"],
+    "family": [
+      "purposeful (adj.)",
+      "purposely (adv.)"
+    ],
+    "collocations": [
+      "on purpose",
+      "the purpose of",
+      "for the purpose of"
+    ],
     "contrast": [
-      { "word": "goal", "note": "goal is the point you aim to reach; purpose is the why behind the aiming" }
+      {
+        "word": "goal",
+        "note": "goal is the point you aim to reach; purpose is the why behind the aiming"
+      }
     ]
   },
   {
@@ -65,10 +115,19 @@
     "visual": "a stick figure holding a cloth up to the light to check its weave",
     "example": "The quality of your review matters more than the number of words.",
     "root": "Latin qualis → of what kind",
-    "family": ["qualitative (adj.)"],
-    "collocations": ["high quality", "quality of life", "poor quality"],
+    "family": [
+      "qualitative (adj.)"
+    ],
+    "collocations": [
+      "high quality",
+      "quality of life",
+      "poor quality"
+    ],
     "contrast": [
-      { "word": "quantity", "note": "quantity is how much; quality is how good" }
+      {
+        "word": "quantity",
+        "note": "quantity is how much; quality is how good"
+      }
     ]
   },
   {
@@ -77,10 +136,20 @@
     "visual": "a stick figure wiping fog off a window and seeing the real street outside",
     "example": "The plan looked easy on paper, but reality was harder.",
     "root": "real + -ity (state of)",
-    "family": ["real (adj.)", "realize (v.)"],
-    "collocations": ["in reality", "face reality", "become a reality"],
+    "family": [
+      "real (adj.)",
+      "realize (v.)"
+    ],
+    "collocations": [
+      "in reality",
+      "face reality",
+      "become a reality"
+    ],
     "contrast": [
-      { "word": "truth", "note": "truth is what is correct or honest; reality is what actually exists" }
+      {
+        "word": "truth",
+        "note": "truth is what is correct or honest; reality is what actually exists"
+      }
     ]
   },
   {
@@ -89,10 +158,20 @@
     "visual": "a stick figure holding one end of a rope, another figure holding the other",
     "example": "Reading and listening have a close relationship.",
     "root": "relate + -ion + -ship → state of being connected",
-    "family": ["relate (v.)", "relative (adj.)"],
-    "collocations": ["a close relationship", "the relationship between", "build a relationship"],
+    "family": [
+      "relate (v.)",
+      "relative (adj.)"
+    ],
+    "collocations": [
+      "a close relationship",
+      "the relationship between",
+      "build a relationship"
+    ],
     "contrast": [
-      { "word": "connection", "note": "connection is any link; relationship is a lasting tie that grows between two sides" }
+      {
+        "word": "connection",
+        "note": "connection is any link; relationship is a lasting tie that grows between two sides"
+      }
     ]
   },
   {
@@ -101,10 +180,19 @@
     "visual": "a stick figure opening a cupboard full of tools and picking what is needed",
     "example": "Time is the most limited resource in exam season.",
     "root": "re- (again) + surgere (rise) → rise again, source of help",
-    "family": ["resourceful (adj.)"],
-    "collocations": ["natural resources", "human resources", "a valuable resource"],
+    "family": [
+      "resourceful (adj.)"
+    ],
+    "collocations": [
+      "natural resources",
+      "human resources",
+      "a valuable resource"
+    ],
     "contrast": [
-      { "word": "source", "note": "source is where something comes from; resource is something you can use to get things done" }
+      {
+        "word": "source",
+        "note": "source is where something comes from; resource is something you can use to get things done"
+      }
     ]
   },
   {
@@ -113,10 +201,20 @@
     "visual": "a stick figure catching a ball and throwing it straight back",
     "example": "Her response to the question was short and clear.",
     "root": "re- (back) + spondere (promise) → promise back",
-    "family": ["respond (v.)", "responsive (adj.)"],
-    "collocations": ["in response to", "a quick response", "no response"],
+    "family": [
+      "respond (v.)",
+      "responsive (adj.)"
+    ],
+    "collocations": [
+      "in response to",
+      "a quick response",
+      "no response"
+    ],
     "contrast": [
-      { "word": "answer", "note": "answer is the words or solution; response can be words, actions, or a reaction" }
+      {
+        "word": "answer",
+        "note": "answer is the words or solution; response can be words, actions, or a reaction"
+      }
     ]
   },
   {
@@ -125,10 +223,20 @@
     "visual": "a stick figure pulling a lever and watching a ball roll out of the machine",
     "example": "The result of daily review is a steadier memory.",
     "root": "re- (back) + salire (leap) → spring back",
-    "family": ["result (v.)", "resulting (adj.)"],
-    "collocations": ["as a result", "the result of", "end result"],
+    "family": [
+      "result (v.)",
+      "resulting (adj.)"
+    ],
+    "collocations": [
+      "as a result",
+      "the result of",
+      "end result"
+    ],
     "contrast": [
-      { "word": "effect", "note": "effect is the change produced; result is the final outcome that comes out" }
+      {
+        "word": "effect",
+        "note": "effect is the change produced; result is the final outcome that comes out"
+      }
     ]
   },
   {
@@ -137,10 +245,20 @@
     "visual": "a stick figure walking on a narrow bridge over a deep gap",
     "example": "There is a risk of forgetting words you never review.",
     "root": "Italian risco → danger, from Greek rhiza (cliff)",
-    "family": ["risky (adj.)", "risk (v.)"],
-    "collocations": ["at risk", "take a risk", "the risk of"],
+    "family": [
+      "risky (adj.)",
+      "risk (v.)"
+    ],
+    "collocations": [
+      "at risk",
+      "take a risk",
+      "the risk of"
+    ],
     "contrast": [
-      { "word": "danger", "note": "danger is a present threat; risk is the chance of loss you weigh before acting" }
+      {
+        "word": "danger",
+        "note": "danger is a present threat; risk is the chance of loss you weigh before acting"
+      }
     ]
   },
   {
@@ -149,10 +267,20 @@
     "visual": "a stick figure standing on a hill looking down at the whole scene",
     "example": "In this situation, pictures help more than long definitions.",
     "root": "situare → place, from situs (position)",
-    "family": ["situate (v.)", "situated (adj.)"],
-    "collocations": ["in this situation", "a difficult situation", "the current situation"],
+    "family": [
+      "situate (v.)",
+      "situated (adj.)"
+    ],
+    "collocations": [
+      "in this situation",
+      "a difficult situation",
+      "the current situation"
+    ],
     "contrast": [
-      { "word": "condition", "note": "condition is the state of one thing; situation is the whole scene around you" }
+      {
+        "word": "condition",
+        "note": "condition is the state of one thing; situation is the whole scene around you"
+      }
     ]
   },
   {
@@ -161,10 +289,20 @@
     "visual": "a stick figure pulling the loose end of a rope and watching the knot fall apart",
     "example": "There is more than one solution to this problem.",
     "root": "solvere (loosen) + -tion → loosening",
-    "family": ["solve (v.)", "solvable (adj.)"],
-    "collocations": ["a solution to", "find a solution", "the best solution"],
+    "family": [
+      "solve (v.)",
+      "solvable (adj.)"
+    ],
+    "collocations": [
+      "a solution to",
+      "find a solution",
+      "the best solution"
+    ],
     "contrast": [
-      { "word": "answer", "note": "answer is the reply; solution is the way that actually unties the problem" }
+      {
+        "word": "answer",
+        "note": "answer is the reply; solution is the way that actually unties the problem"
+      }
     ]
   },
   {
@@ -173,10 +311,19 @@
     "visual": "a stick figure finding the spring where a river begins",
     "example": "The library is a good source of graded reading.",
     "root": "Old French sourse → rising, from Latin surgere (rise)",
-    "family": ["resource (n.)"],
-    "collocations": ["a source of", "reliable source", "the original source"],
+    "family": [
+      "resource (n.)"
+    ],
+    "collocations": [
+      "a source of",
+      "reliable source",
+      "the original source"
+    ],
     "contrast": [
-      { "word": "resource", "note": "source is where it comes from; resource is what you can use" }
+      {
+        "word": "resource",
+        "note": "source is where it comes from; resource is what you can use"
+      }
     ]
   },
   {
@@ -185,22 +332,41 @@
     "visual": "a stick figure placing a firm card on the table and tapping it",
     "example": "The first sentence is a statement of fact, not an opinion.",
     "root": "state + -ment → a setting forth",
-    "family": ["state (v.)", "state (n.)"],
-    "collocations": ["make a statement", "a clear statement", "bank statement"],
+    "family": [
+      "state (v.)",
+      "state (n.)"
+    ],
+    "collocations": [
+      "make a statement",
+      "a clear statement",
+      "bank statement"
+    ],
     "contrast": [
-      { "word": "sentence", "note": "sentence is a grammar unit; statement is a claim or a formal message" }
+      {
+        "word": "sentence",
+        "note": "sentence is a grammar unit; statement is a claim or a formal message"
+      }
     ]
   },
   {
     "word": "status",
     "core": "the standing a person or thing has in others' eyes",
     "visual": "a stick figure standing on a podium while others look up",
-    "example": "The app shows the status of your daily progress.",
+    "example": "The website shows the current status of your order.",
     "root": "Latin status → standing, position",
-    "family": ["state (n.)", "statue (n.)"],
-    "collocations": ["social status", "current status", "status symbol"],
+    "family": [
+      "state (n.)"
+    ],
+    "collocations": [
+      "social status",
+      "current status",
+      "status symbol"
+    ],
     "contrast": [
-      { "word": "state", "note": "state is the condition something is in; status is its rank or standing" }
+      {
+        "word": "state",
+        "note": "state is the condition something is in; status is its rank or standing"
+      }
     ]
   },
   {
@@ -209,10 +375,20 @@
     "visual": "a stick figure drawing a route across a map with arrows and flags",
     "example": "Her strategy is to review first, then learn ten new words.",
     "root": "Greek strategia → the art of a general",
-    "family": ["strategic (adj.)", "strategist (n.)"],
-    "collocations": ["a clear strategy", "long-term strategy", "learning strategy"],
+    "family": [
+      "strategic (adj.)",
+      "strategist (n.)"
+    ],
+    "collocations": [
+      "a clear strategy",
+      "long-term strategy",
+      "learning strategy"
+    ],
     "contrast": [
-      { "word": "tactic", "note": "tactic is one small move; strategy is the whole plan that guides the moves" }
+      {
+        "word": "tactic",
+        "note": "tactic is one small move; strategy is the whole plan that guides the moves"
+      }
     ]
   },
   {
@@ -221,22 +397,42 @@
     "visual": "a stick figure assembling beams into a frame that holds itself up",
     "example": "The structure of the sentence is simple: subject, verb, object.",
     "root": "Latin struere (build) + -ure → building",
-    "family": ["structural (adj.)", "restructure (v.)"],
-    "collocations": ["the structure of", "a simple structure", "social structure"],
+    "family": [
+      "structural (adj.)",
+      "restructure (v.)"
+    ],
+    "collocations": [
+      "the structure of",
+      "a simple structure",
+      "social structure"
+    ],
     "contrast": [
-      { "word": "system", "note": "system is a set of parts working together; structure is how those parts are arranged and held up" }
+      {
+        "word": "system",
+        "note": "system is a set of parts working together; structure is how those parts are arranged and held up"
+      }
     ]
   },
   {
     "word": "system",
     "core": "a set of parts that work together like gears",
     "visual": "a stick figure turning one gear and watching the whole machine move",
-    "example": "The FSRS system decides when each word comes back.",
+    "example": "A good filing system saves you hours when exam week arrives.",
     "root": "Greek systema → a whole made of parts",
-    "family": ["systematic (adj.)", "systematically (adv.)"],
-    "collocations": ["a system of", "operating system", "the whole system"],
+    "family": [
+      "systematic (adj.)",
+      "systematically (adv.)"
+    ],
+    "collocations": [
+      "a system of",
+      "operating system",
+      "the whole system"
+    ],
     "contrast": [
-      { "word": "structure", "note": "structure is the frame; system is the working set of parts that keep moving together" }
+      {
+        "word": "structure",
+        "note": "structure is the frame; system is the working set of parts that keep moving together"
+      }
     ]
   },
   {
@@ -245,22 +441,41 @@
     "visual": "a stick figure putting a paper marked TASK on the desk and picking up a pen",
     "example": "Your first task is to read the question twice.",
     "root": "Old French tasque → a piece of work, from Latin taxare (assess)",
-    "family": ["task (v.)"],
-    "collocations": ["a simple task", "finish a task", "a difficult task"],
+    "family": [
+      "task (v.)"
+    ],
+    "collocations": [
+      "a simple task",
+      "finish a task",
+      "a difficult task"
+    ],
     "contrast": [
-      { "word": "job", "note": "job is often paid work or a role; task is one clear piece of work to finish" }
+      {
+        "word": "job",
+        "note": "job is often paid work or a role; task is one clear piece of work to finish"
+      }
     ]
   },
   {
     "word": "technology",
     "core": "the practical know-how of making tools work for us",
     "visual": "a stick figure holding a new tool beside an old one, comparing how each works",
-    "example": "Technology can turn a long word list into a short daily game.",
+    "example": "Modern technology makes it easy to talk to friends abroad.",
     "root": "Greek tekhnologia → systematic treatment of an art, from tekhne (craft)",
-    "family": ["technological (adj.)", "technical (adj.)"],
-    "collocations": ["new technology", "information technology", "technology advances"],
+    "family": [
+      "technological (adj.)",
+      "technical (adj.)"
+    ],
+    "collocations": [
+      "new technology",
+      "information technology",
+      "technology advances"
+    ],
     "contrast": [
-      { "word": "technique", "note": "technique is a way of doing something; technology is the whole field of tools and systems" }
+      {
+        "word": "technique",
+        "note": "technique is a way of doing something; technology is the whole field of tools and systems"
+      }
     ]
   },
   {
@@ -269,10 +484,20 @@
     "visual": "a stick figure standing on a hill, drawing lines that connect many stars into one picture",
     "example": "In theory, this method should work for every word.",
     "root": "Greek theoria → a looking at, contemplation",
-    "family": ["theoretical (adj.)", "theorize (v.)"],
-    "collocations": ["in theory", "a theory of", "put forward a theory"],
+    "family": [
+      "theoretical (adj.)",
+      "theorize (v.)"
+    ],
+    "collocations": [
+      "in theory",
+      "a theory of",
+      "put forward a theory"
+    ],
     "contrast": [
-      { "word": "practice", "note": "theory is the idea in the mind; practice is the doing in the real world" }
+      {
+        "word": "practice",
+        "note": "theory is the idea in the mind; practice is the doing in the real world"
+      }
     ]
   },
   {
@@ -281,10 +506,20 @@
     "visual": "a stick figure pointing at dark clouds gathering over the town",
     "example": "Lack of sleep is a real threat to memory.",
     "root": "Old English þreat → crowd, pressure, menace",
-    "family": ["threaten (v.)", "threatening (adj.)"],
-    "collocations": ["a threat to", "pose a threat", "under threat"],
+    "family": [
+      "threaten (v.)",
+      "threatening (adj.)"
+    ],
+    "collocations": [
+      "a threat to",
+      "pose a threat",
+      "under threat"
+    ],
     "contrast": [
-      { "word": "risk", "note": "risk is the chance of loss; threat is the harm that is coming toward you" }
+      {
+        "word": "risk",
+        "note": "risk is the chance of loss; threat is the harm that is coming toward you"
+      }
     ]
   },
   {
@@ -293,46 +528,86 @@
     "visual": "a stick figure holding a straight ruler against a bent line to show the real shape",
     "example": "Tell the truth: which words do you really know?",
     "root": "Old English treowth → faithfulness, from treowe (true)",
-    "family": ["true (adj.)", "truly (adv.)"],
-    "collocations": ["tell the truth", "in truth", "the truth about"],
+    "family": [
+      "true (adj.)",
+      "truly (adv.)"
+    ],
+    "collocations": [
+      "tell the truth",
+      "in truth",
+      "the truth about"
+    ],
     "contrast": [
-      { "word": "fact", "note": "fact is a piece of information that can be checked; truth is the wider match with what is real" }
+      {
+        "word": "fact",
+        "note": "fact is a piece of information that can be checked; truth is the wider match with what is real"
+      }
     ]
   },
   {
     "word": "value",
     "core": "how much something is worth to you",
     "visual": "a stick figure holding a scale with a word on one side and a gem on the other",
-    "example": "This mode adds real value for abstract words.",
+    "example": "The old dictionary still has great value for careful readers.",
     "root": "Latin valere → be worth, be strong",
-    "family": ["valuable (adj.)", "evaluate (v.)"],
-    "collocations": ["of great value", "value for money", "core value"],
+    "family": [
+      "valuable (adj.)",
+      "evaluate (v.)"
+    ],
+    "collocations": [
+      "of great value",
+      "value for money",
+      "core value"
+    ],
     "contrast": [
-      { "word": "price", "note": "price is the money asked; value is the worth you feel or gain" }
+      {
+        "word": "price",
+        "note": "price is the money asked; value is the worth you feel or gain"
+      }
     ]
   },
   {
     "word": "vision",
     "core": "the picture your eyes or mind see ahead",
     "visual": "a stick figure standing on a cliff looking toward a far light on the horizon",
-    "example": "Her vision for the app is simple: no Chinese, direct feel.",
+    "example": "The team leader shared a clear vision of what the club could become.",
     "root": "Latin videre (see) + -ion → seeing",
-    "family": ["visual (adj.)", "visible (adj.)"],
-    "collocations": ["a clear vision", "vision of the future", "good vision"],
+    "family": [
+      "visual (adj.)",
+      "visible (adj.)"
+    ],
+    "collocations": [
+      "a clear vision",
+      "vision of the future",
+      "good vision"
+    ],
     "contrast": [
-      { "word": "dream", "note": "dream is a wish or sleeping picture; vision is a clear picture of what could be" }
+      {
+        "word": "dream",
+        "note": "dream is a wish or sleeping picture; vision is a clear picture of what could be"
+      }
     ]
   },
   {
     "word": "available",
     "core": "able to be reached and used right now",
     "visual": "a stick figure reaching a hand out and finding a tool within easy grasp",
-    "example": "The whole word list is available offline.",
+    "example": "The new textbook is now available in the school library.",
     "root": "avail (be of use) + -able (able to be)",
-    "family": ["avail (v.)", "availability (n.)"],
-    "collocations": ["available to", "available for", "widely available"],
+    "family": [
+      "avail (v.)",
+      "availability (n.)"
+    ],
+    "collocations": [
+      "available to",
+      "available for",
+      "widely available"
+    ],
     "contrast": [
-      { "word": "free", "note": "free is about no cost or not busy; available is about being ready to use" }
+      {
+        "word": "free",
+        "note": "free is about no cost or not busy; available is about being ready to use"
+      }
     ]
   },
   {
@@ -341,10 +616,20 @@
     "visual": "a stick figure planting a flag on a single sure spot on a map",
     "example": "I am certain that I saw this word before.",
     "root": "Latin certus → settled, sure",
-    "family": ["certainly (adv.)", "certainty (n.)"],
-    "collocations": ["be certain of", "for certain", "a certain amount"],
+    "family": [
+      "certainly (adv.)",
+      "certainty (n.)"
+    ],
+    "collocations": [
+      "be certain of",
+      "for certain",
+      "a certain amount"
+    ],
     "contrast": [
-      { "word": "sure", "note": "sure is everyday and personal; certain is stronger and more settled" }
+      {
+        "word": "sure",
+        "note": "sure is everyday and personal; certain is stronger and more settled"
+      }
     ]
   },
   {
@@ -353,10 +638,20 @@
     "visual": "a stick figure standing in a crowd where everyone holds the same cup",
     "example": "It is common to mix up these two words.",
     "root": "com- (together) + munus (duty) → shared duty",
-    "family": ["commonly (adv.)", "commonplace (adj.)"],
-    "collocations": ["in common", "common sense", "it is common to"],
+    "family": [
+      "commonly (adv.)",
+      "commonplace (adj.)"
+    ],
+    "collocations": [
+      "in common",
+      "common sense",
+      "it is common to"
+    ],
     "contrast": [
-      { "word": "ordinary", "note": "ordinary means nothing special; common means many share it or it happens often" }
+      {
+        "word": "ordinary",
+        "note": "ordinary means nothing special; common means many share it or it happens often"
+      }
     ]
   },
   {
@@ -365,10 +660,20 @@
     "visual": "a stick figure standing at a sharp fork with a red warning sign",
     "example": "Sleep is critical for turning practice into memory.",
     "root": "Greek krisis → decision, turning point",
-    "family": ["critic (n.)", "criticism (n.)"],
-    "collocations": ["critical to", "a critical moment", "critical thinking"],
+    "family": [
+      "critic (n.)",
+      "criticism (n.)"
+    ],
+    "collocations": [
+      "critical to",
+      "a critical moment",
+      "critical thinking"
+    ],
     "contrast": [
-      { "word": "important", "note": "important is general; critical stresses that the result turns on it" }
+      {
+        "word": "important",
+        "note": "important is general; critical stresses that the result turns on it"
+      }
     ]
   },
   {
@@ -377,10 +682,20 @@
     "visual": "a stick figure swinging an axe and watching the log split cleanly",
     "example": "A short daily review is more effective than one long cram.",
     "root": "ex- (out) + facere (do) + -ive → able to produce results",
-    "family": ["effect (n.)", "effectively (adv.)"],
-    "collocations": ["effective way", "highly effective", "effective at"],
+    "family": [
+      "effect (n.)",
+      "effectively (adv.)"
+    ],
+    "collocations": [
+      "effective way",
+      "highly effective",
+      "effective at"
+    ],
     "contrast": [
-      { "word": "efficient", "note": "efficient is doing it with little waste; effective is getting the result at all" }
+      {
+        "word": "efficient",
+        "note": "efficient is doing it with little waste; effective is getting the result at all"
+      }
     ]
   },
   {
@@ -389,10 +704,20 @@
     "visual": "a stick figure looking at a wide map instead of one street",
     "example": "The general idea is easy; the details take practice.",
     "root": "Latin generalis → of a whole kind",
-    "family": ["generally (adv.)", "generalize (v.)"],
-    "collocations": ["in general", "general idea", "general public"],
+    "family": [
+      "generally (adv.)",
+      "generalize (v.)"
+    ],
+    "collocations": [
+      "in general",
+      "general idea",
+      "general public"
+    ],
     "contrast": [
-      { "word": "common", "note": "common is what many share; general is what covers most cases" }
+      {
+        "word": "common",
+        "note": "common is what many share; general is what covers most cases"
+      }
     ]
   },
   {
@@ -401,10 +726,20 @@
     "visual": "a stick figure standing alone on its own feet without support",
     "example": "An independent learner checks the answer, then asks why.",
     "root": "in- (not) + dependere (hang from) → not hanging on",
-    "family": ["depend (v.)", "independence (n.)"],
-    "collocations": ["independent of", "independent study", "financially independent"],
+    "family": [
+      "depend (v.)",
+      "independence (n.)"
+    ],
+    "collocations": [
+      "independent of",
+      "independent study",
+      "financially independent"
+    ],
     "contrast": [
-      { "word": "alone", "note": "alone is being by yourself; independent is being able to stand without help" }
+      {
+        "word": "alone",
+        "note": "alone is being by yourself; independent is being able to stand without help"
+      }
     ]
   },
   {
@@ -413,10 +748,20 @@
     "visual": "a stick figure stepping out of a row and being outlined in a bright circle",
     "example": "Each individual word has its own core feel.",
     "root": "in- (not) + dividere (divide) → not able to be split",
-    "family": ["individually (adv.)", "individuality (n.)"],
-    "collocations": ["each individual", "individual needs", "an individual"],
+    "family": [
+      "individually (adv.)",
+      "individuality (n.)"
+    ],
+    "collocations": [
+      "each individual",
+      "individual needs",
+      "an individual"
+    ],
     "contrast": [
-      { "word": "personal", "note": "personal is about your own life; individual stresses one single unit" }
+      {
+        "word": "personal",
+        "note": "personal is about your own life; individual stresses one single unit"
+      }
     ]
   },
   {
@@ -425,10 +770,20 @@
     "visual": "a stick figure pointing at the largest block in a stack",
     "example": "Time is the major factor in exam preparation.",
     "root": "Latin major → greater",
-    "family": ["majority (n.)", "major (n.)"],
-    "collocations": ["a major problem", "major role", "major change"],
+    "family": [
+      "majority (n.)",
+      "major (n.)"
+    ],
+    "collocations": [
+      "a major problem",
+      "major role",
+      "major change"
+    ],
     "contrast": [
-      { "word": "main", "note": "main is the one that leads; major is the bigger or more important one" }
+      {
+        "word": "main",
+        "note": "main is the one that leads; major is the bigger or more important one"
+      }
     ]
   },
   {
@@ -437,10 +792,20 @@
     "visual": "a stick figure holding a key that is the only one that opens the door",
     "example": "Sleep is necessary for memory to settle.",
     "root": "ne- (not) + cedere (yield, go away) → cannot be avoided",
-    "family": ["necessity (n.)", "necessarily (adv.)"],
-    "collocations": ["it is necessary to", "absolutely necessary", "if necessary"],
+    "family": [
+      "necessity (n.)",
+      "necessarily (adv.)"
+    ],
+    "collocations": [
+      "it is necessary to",
+      "absolutely necessary",
+      "if necessary"
+    ],
     "contrast": [
-      { "word": "important", "note": "important matters a lot; necessary means it cannot be left out" }
+      {
+        "word": "important",
+        "note": "important matters a lot; necessary means it cannot be left out"
+      }
     ]
   },
   {
@@ -449,10 +814,20 @@
     "visual": "a stick figure putting a single dot on one word in a whole page",
     "example": "Pay attention to this particular sentence.",
     "root": "Latin particula → small part",
-    "family": ["particularly (adv.)", "particular (n.)"],
-    "collocations": ["in particular", "a particular way", "nothing particular"],
+    "family": [
+      "particularly (adv.)",
+      "particular (n.)"
+    ],
+    "collocations": [
+      "in particular",
+      "a particular way",
+      "nothing particular"
+    ],
     "contrast": [
-      { "word": "special", "note": "special is positive and rare; particular just picks one specific thing" }
+      {
+        "word": "special",
+        "note": "special is positive and rare; particular just picks one specific thing"
+      }
     ]
   },
   {
@@ -461,22 +836,41 @@
     "visual": "a stick figure marking a big plus sign on a paper",
     "example": "Keep a positive attitude when a word feels hard.",
     "root": "ponere (put) + -ive → placed, settled, affirmative",
-    "family": ["positively (adv.)", "positivity (n.)"],
-    "collocations": ["positive attitude", "positive effect", "be positive about"],
+    "family": [
+      "positively (adv.)",
+      "positivity (n.)"
+    ],
+    "collocations": [
+      "positive attitude",
+      "positive effect",
+      "be positive about"
+    ],
     "contrast": [
-      { "word": "optimistic", "note": "optimistic is expecting good things; positive is simply on the plus side" }
+      {
+        "word": "optimistic",
+        "note": "optimistic is expecting good things; positive is simply on the plus side"
+      }
     ]
   },
   {
     "word": "previous",
     "core": "coming just before the one you are at now",
     "visual": "a stick figure looking back at the footprint just behind its own",
-    "example": "The previous card showed the same root.",
+    "example": "She remembered the answer from the previous lesson.",
     "root": "pre- (before) + via (way) → going before",
-    "family": ["previously (adv.)"],
-    "collocations": ["the previous day", "previous experience", "the previous one"],
+    "family": [
+      "previously (adv.)"
+    ],
+    "collocations": [
+      "the previous day",
+      "previous experience",
+      "the previous one"
+    ],
     "contrast": [
-      { "word": "former", "note": "former contrasts with latter in a pair; previous is simply the one before" }
+      {
+        "word": "former",
+        "note": "former contrasts with latter in a pair; previous is simply the one before"
+      }
     ]
   },
   {
@@ -485,10 +879,20 @@
     "visual": "a stick figure planting a tall signpost that everyone on the road can see",
     "example": "There was a significant drop in mistakes after a week.",
     "root": "signum (sign) + facere (make) → make a sign, mean something",
-    "family": ["significance (n.)", "significantly (adv.)"],
-    "collocations": ["a significant change", "statistically significant", "significant difference"],
+    "family": [
+      "significance (n.)",
+      "significantly (adv.)"
+    ],
+    "collocations": [
+      "a significant change",
+      "statistically significant",
+      "significant difference"
+    ],
     "contrast": [
-      { "word": "important", "note": "important is general; significant stresses a clear, noticeable effect" }
+      {
+        "word": "important",
+        "note": "important is general; significant stresses a clear, noticeable effect"
+      }
     ]
   },
   {
@@ -497,10 +901,20 @@
     "visual": "a stick figure using a magnifying glass to circle one exact spot on a map",
     "example": "Give a specific example from your own life.",
     "root": "species (kind) + -fic (making) → making a particular kind",
-    "family": ["specifically (adv.)", "specify (v.)"],
-    "collocations": ["specific example", "be specific about", "a specific purpose"],
+    "family": [
+      "specifically (adv.)",
+      "specify (v.)"
+    ],
+    "collocations": [
+      "specific example",
+      "be specific about",
+      "a specific purpose"
+    ],
     "contrast": [
-      { "word": "particular", "note": "particular picks one item; specific adds exact detail" }
+      {
+        "word": "particular",
+        "note": "particular picks one item; specific adds exact detail"
+      }
     ]
   }
 ]

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   CheckCircle2,
@@ -63,6 +63,8 @@ const BOOK_OPTIONS: { value: ActiveBook; label: string }[] = [
 export function StudyPage({ settings, onSettingsChange, onSessionActiveChange }: Props) {
   const [plan, setPlan] = useState<DailyPlanResult | null>(null);
   const [planLoading, setPlanLoading] = useState(true);
+  const [planError, setPlanError] = useState('');
+  const planReqRef = useRef(0);
   const [queue, setQueue] = useState<QueueItem[]>([]);
   const [stats, setStats] = useState<DailyStats | null>(null);
   const [wordMap, setWordMap] = useState<Map<string, MergedWord>>(new Map());
@@ -84,34 +86,35 @@ export function StudyPage({ settings, onSettingsChange, onSessionActiveChange }:
   const [senseSelectedIdx, setSenseSelectedIdx] = useState<number | null>(null);
 
   const loadPlan = useCallback(async () => {
+    // Monotonic request id: fast mode/book switches must not let an older,
+    // slower response overwrite the latest queue or clear its loading flag.
+    const reqId = ++planReqRef.current;
     setPlanLoading(true);
+    setPlanError('');
     try {
       const res = await buildDailyPlan(settings.activeBook, settings.dailyTarget, new Date(), {
         drillOrder: settings.drillOrder,
         skipBasicA1: settings.skipBasicA1,
       });
-      setPlan(res);
-      setQueue(res.queue);
-      setStats(res.stats);
-
-      if (settings.drillOrder === 'frequency') {
-        const statsRes = await getFrequencyBandStats(settings.activeBook, settings.skipBasicA1);
-        setBandStats(statsRes);
-      } else {
-        setBandStats(null);
-      }
-
-      if (settings.drillOrder === 'sense') {
-        const senseRes = await getSenseCardStats(settings.activeBook);
-        setSenseStats(senseRes);
-      } else {
-        setSenseStats(null);
-      }
+      const nextBandStats =
+        settings.drillOrder === 'frequency'
+          ? await getFrequencyBandStats(settings.activeBook, settings.skipBasicA1)
+          : null;
+      const nextSenseStats =
+        settings.drillOrder === 'sense'
+          ? await getSenseCardStats(settings.activeBook)
+          : null;
 
       const uniqueIds = Array.from(new Set(res.queue.map((q) => q.wordId)));
       const merged = await getMergedWords(uniqueIds);
-      const map = new Map(merged.map((w) => [w.id, w]));
-      setWordMap(map);
+      if (planReqRef.current !== reqId) return;
+
+      setPlan(res);
+      setQueue(res.queue);
+      setStats(res.stats);
+      setBandStats(nextBandStats);
+      setSenseStats(nextSenseStats);
+      setWordMap(new Map(merged.map((w) => [w.id, w])));
 
       // Warm the quiz distractor pool in the background so word->sense cards open instantly
       loadQuizPool().catch(() => {});
@@ -120,13 +123,17 @@ export function StudyPage({ settings, onSettingsChange, onSessionActiveChange }:
       if (merged.length > 0) {
         setPrefetchProgress({ done: 0, total: merged.length });
         prefetchMediaForWords(merged, settings.accent, settings.mediaBaseUrl, (done, total) => {
-          setPrefetchProgress({ done, total });
+          if (planReqRef.current === reqId) setPrefetchProgress({ done, total });
         }).catch(() => {});
       } else {
         setPrefetchProgress({ done: 0, total: 0 });
       }
+    } catch (err) {
+      if (planReqRef.current !== reqId) return;
+      setPlan(null);
+      setPlanError(err instanceof Error ? err.message : '今日队列加载失败');
     } finally {
-      setPlanLoading(false);
+      if (planReqRef.current === reqId) setPlanLoading(false);
     }
   }, [
     settings.activeBook,
@@ -771,22 +778,26 @@ export function StudyPage({ settings, onSettingsChange, onSessionActiveChange }:
             />
           </div>
 
-          <div className="flex flex-wrap gap-1.5">
-            {['核心词感', '视觉图示', '灵魂例句', '词根词族', '高频搭配', '近义辨析'].map((tag) => (
-              <span
-                key={tag}
-                className="px-2 py-0.5 rounded-full bg-[#F8F7F4] text-slate-600 text-[11px] font-medium"
-              >
-                {tag}
-              </span>
-            ))}
+          <div className="space-y-1">
+            <div className="text-[11px] text-slate-500">精编词感卡六要素</div>
+            <div className="flex flex-wrap gap-1.5">
+              {['核心词感', '视觉图示', '灵魂例句', '词根词族', '高频搭配', '近义辨析'].map((tag) => (
+                <span
+                  key={tag}
+                  className="px-2 py-0.5 rounded-full bg-[#F8F7F4] text-slate-600 text-[11px] font-medium"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
           </div>
 
-          <p className="text-[11px] text-slate-400 leading-relaxed">
+          <p className="text-[11px] text-slate-500 leading-relaxed">
+            本词书共 {senseStats?.total ?? 0} 个精编词感词，其余词为英英释义卡（只显示释义与例句）；
             {senseStats && senseStats.total > 0 && senseStats.learned >= senseStats.total
               ? '精编词感卡已全部学过，新词按词频顺序接续全库；到期复习仍用词感卡。'
-              : '新词优先取「精编词感」词（按词频），学完自动按词频顺序接续全库；到期复习同样用词感卡，FSRS 照常记录。'}
-            全英文零中文，随时可切回智能复习或词频顺序，进度互通。
+              : '新词先取精编词感词（按词频），学完按词频顺序接续全库；到期复习同样用词感卡，FSRS 照常记录。'}
+            全英文零中文，随时可切回其他方式，进度互通。
           </p>
         </section>
       )}
@@ -834,6 +845,21 @@ export function StudyPage({ settings, onSettingsChange, onSessionActiveChange }:
             </div>
           </div>
         </div>
+
+        {planError && (
+          <div className="rounded-2xl bg-rose-50 border border-rose-200 px-3.5 py-3 text-xs text-rose-700 space-y-2">
+            <p>今日队列加载失败：{planError}</p>
+            <button
+              type="button"
+              onClick={() => {
+                void loadPlan();
+              }}
+              className="px-3 py-1.5 rounded-xl bg-rose-600 text-white font-semibold"
+            >
+              重新加载
+            </button>
+          </div>
+        )}
 
         <button
           type="button"

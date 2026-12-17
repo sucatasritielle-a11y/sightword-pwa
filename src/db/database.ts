@@ -104,13 +104,38 @@ export async function ensureSeeded(onProgress?: (pct: number) => void): Promise<
     if (count > 0) return count;
   }
 
-  const res = await fetch(
-    `${import.meta.env.BASE_URL}data/cet46_zero_zh.json?v=${CURRENT_SEED_VERSION}`
-  );
+  // Existing users already have a working local bank: if the upgraded bank
+  // cannot be fetched (offline launch after an update), keep using the old
+  // local data and retry on the next launch instead of blocking the whole app.
+  const keepExistingOnFailure = async (): Promise<number | null> => {
+    if (!settings.seedCompleted) return null;
+    const existing = await db.words.count();
+    return existing > 0 ? existing : null;
+  };
+
+  let res: Response;
+  try {
+    res = await fetch(
+      `${import.meta.env.BASE_URL}data/cet46_zero_zh.json?v=${CURRENT_SEED_VERSION}`
+    );
+  } catch (err) {
+    const kept = await keepExistingOnFailure();
+    if (kept !== null) return kept;
+    throw err;
+  }
   if (!res.ok) {
+    const kept = await keepExistingOnFailure();
+    if (kept !== null) return kept;
     throw new Error(`内置词库加载失败 (HTTP ${res.status})`);
   }
-  const rawList: BuiltinWord[] = await res.json();
+  let rawList: BuiltinWord[];
+  try {
+    rawList = await res.json();
+  } catch (err) {
+    const kept = await keepExistingOnFailure();
+    if (kept !== null) return kept;
+    throw err;
+  }
   const normalized = rawList.map((item) => ({
     ...item,
     id: item.word.trim().toLowerCase(),

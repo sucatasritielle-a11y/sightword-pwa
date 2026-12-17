@@ -72,9 +72,37 @@ function matchesTargetForm(token: string, target: string): boolean {
   const w = target.toLowerCase();
   if (!t || !w) return false;
   if (t === w) return true;
-  if (t.startsWith(w)) return true; // acquired / acquiring / respects
-  const stem = w.length > 4 ? w.slice(0, -1) : w; // expose -> expos(ed/es/ing)
-  return stem.length >= 3 && t.startsWith(stem);
+  // Exact inflected forms only (avoids false hits like enter -> entertainment)
+  const forms = new Set<string>([
+    `${w}s`,
+    `${w}es`,
+    `${w}ed`,
+    `${w}d`,
+    `${w}ing`,
+    `${w}er`,
+    `${w}est`,
+    `${w}ly`,
+    `${w}'s`,
+  ]);
+  if (w.endsWith('e')) {
+    const stem = w.slice(0, -1);
+    forms.add(`${stem}ing`);
+    forms.add(`${stem}ed`);
+    forms.add(`${stem}es`);
+  }
+  if (w.endsWith('y')) {
+    const stem = w.slice(0, -1);
+    forms.add(`${stem}ies`);
+    forms.add(`${stem}ied`);
+  }
+  const last = w[w.length - 1];
+  const prev = w[w.length - 2] || '';
+  if (/[bdgmnprt]/.test(last) && /[aeiou]/.test(prev)) {
+    // doubled final consonant: drop -> dropped / dropping
+    forms.add(`${w}${last}ed`);
+    forms.add(`${w}${last}ing`);
+  }
+  return forms.has(t);
 }
 
 /** Example sentence with the target word highlighted and every other word tap-to-lookup. */
@@ -142,8 +170,8 @@ function SenseCardBack({
             核心词感 · CORE FEEL
           </span>
           <span
-            className={`text-[10px] px-1.5 py-0.5 rounded-full font-semibold ${
-              view.isCurated ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-600'
+            className={`text-[11px] px-1.5 py-0.5 rounded-full font-semibold ${
+              view.isCurated ? 'bg-emerald-700 text-white' : 'bg-slate-200 text-slate-600'
             }`}
           >
             {view.isCurated ? '精编' : '基础释义'}
@@ -168,7 +196,7 @@ function SenseCardBack({
       {/* 3. Soul example grown from the picture */}
       {view.example && (
         <div className="rounded-2xl bg-white border border-slate-200/80 p-3 space-y-1">
-          <div className="text-[11px] font-bold tracking-wider text-slate-400">
+          <div className="text-[11px] font-bold tracking-wider text-slate-500">
             灵魂例句 · SOUL EXAMPLE
           </div>
           <p className="text-sm leading-relaxed text-slate-700">
@@ -180,7 +208,7 @@ function SenseCardBack({
       {/* 4. Root & word family */}
       {(view.root || view.family.length > 0) && (
         <div className="rounded-2xl bg-white border border-slate-200/80 p-3 space-y-1.5">
-          <div className="text-[11px] font-bold tracking-wider text-slate-400">
+          <div className="text-[11px] font-bold tracking-wider text-slate-500">
             词根 · 词族 · ROOT & FAMILY
           </div>
           {view.root && <p className="text-sm leading-relaxed text-slate-700">{view.root}</p>}
@@ -202,7 +230,7 @@ function SenseCardBack({
       {/* 5. High-frequency chunks */}
       {view.collocations.length > 0 && (
         <div className="rounded-2xl bg-white border border-slate-200/80 p-3 space-y-1.5">
-          <div className="text-[11px] font-bold tracking-wider text-slate-400">
+          <div className="text-[11px] font-bold tracking-wider text-slate-500">
             高频搭配 · CHUNKS
           </div>
           <div className="flex flex-wrap gap-1.5">
@@ -221,7 +249,7 @@ function SenseCardBack({
       {/* 6. Synonym contrast */}
       {view.contrast.length > 0 && (
         <div className="rounded-2xl bg-white border border-slate-200/80 p-3 space-y-1.5">
-          <div className="text-[11px] font-bold tracking-wider text-slate-400">
+          <div className="text-[11px] font-bold tracking-wider text-slate-500">
             近义辨析 · CONTRAST
           </div>
           {view.contrast.map((c, i) => (
@@ -269,6 +297,7 @@ export function FlashCard({
   const isSenseMode = mode === 'word2sense';
   const isWordSense = mode === 'sense';
   const senseView = isWordSense ? getSenseCardView(word) : null;
+  const hasCuratedSense = Boolean(senseView?.isCurated);
   const isSenseQuiz = isSenseMode && Boolean(senseQuiz && senseQuiz.length > 0);
   const isSenseLoading = isSenseMode && senseQuiz === undefined;
   const answered = isSenseQuiz && senseSelectedIdx !== null;
@@ -296,7 +325,9 @@ export function FlashCard({
               : mode === 'word2sense'
                 ? '看词选义 · 选出英文释义'
                 : mode === 'sense'
-                  ? '母语者词感 · 核心词感卡'
+                  ? hasCuratedSense
+                    ? '母语者词感 · 核心词感卡'
+                    : '母语者词感 · 英英释义卡'
                   : '看词想图 · 脑中浮现画面'}
         </span>
         <div className="flex items-center gap-1.5">
@@ -449,9 +480,13 @@ export function FlashCard({
               <p className="text-sm font-medium text-emerald-900">
                 先别想中文：这个词在你脑中唤起什么画面或感觉？
               </p>
-              <div className="flex items-center justify-center gap-1 text-xs text-emerald-700/70">
+              <div className="flex items-center justify-center gap-1 text-xs text-emerald-700">
                 <Eye className="w-3.5 h-3.5" />
-                <span>想好后点击卡片翻面，看母语者脑中的核心词感</span>
+                <span>
+                  {hasCuratedSense
+                    ? '想好后点击卡片翻面，看母语者脑中的核心词感'
+                    : '想好后点击卡片翻面，看英英释义与例句'}
+                </span>
               </div>
             </div>
           )}
@@ -509,14 +544,20 @@ export function FlashCard({
       {/* BACK DETAILS: Strictly Zero-Chinese English-English definitions & examples (Tap-to-Lookup) */}
       {showFull && (
         <div className="border-t border-slate-100 pt-3.5 space-y-3">
-          {/* Sense mode: six-element native-speaker sense card */}
-          {isWordSense && senseView && (
+          {/* Sense mode: curated six-element sense card; non-curated words get an honest note
+              followed by the plain English-English definition block (no duplicated core/example) */}
+          {isWordSense && senseView && senseView.isCurated && (
             <SenseCardBack view={senseView} word={word} onWordLookup={onWordLookup} />
+          )}
+          {isWordSense && senseView && !senseView.isCurated && (
+            <div className="rounded-2xl bg-[#F8F7F4] px-3.5 py-2.5 text-xs leading-relaxed text-slate-600">
+              该词暂无精编词感卡，以下为英英释义与例句（先按释义在脑中建立画面）。
+            </div>
           )}
 
           {/* Dictionary-style English senses & examples: always shown outside sense mode,
-              and kept as a fallback for sense cards that are not curated yet */}
-          {!(isWordSense && senseView?.isCurated) && word.senses.length > 0 && (
+              and kept as the fallback for sense cards that are not curated yet */}
+          {!(isWordSense && hasCuratedSense) && word.senses.length > 0 && (
             <div className="space-y-1.5">
               {word.senses.map((s, i) => (
                 <p key={i} className="text-[15px] leading-relaxed text-slate-700">
@@ -531,7 +572,7 @@ export function FlashCard({
             </div>
           )}
 
-          {!(isWordSense && senseView?.isCurated) && word.examples.length > 0 && (
+          {!(isWordSense && hasCuratedSense) && word.examples.length > 0 && (
             <div className="rounded-2xl bg-[#F8F7F4] p-3 space-y-1.5">
               {word.examples.map((ex, i) => (
                 <p key={i} className="text-sm leading-relaxed text-slate-600">

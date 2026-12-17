@@ -5,11 +5,24 @@
     "visual": "a stick figure reaching out, pulling a skill into its chest, and it stays inside",
     "example": "She acquired a taste for black coffee during her first year at college.",
     "root": "ac- (to) + quaerere (seek) → seek and get",
-    "family": ["acquisition (n.)", "acquired (adj.)"],
-    "collocations": ["acquire a skill", "acquire a taste for", "acquire knowledge"],
+    "family": [
+      "acquisition (n.)",
+      "acquired (adj.)"
+    ],
+    "collocations": [
+      "acquire a skill",
+      "acquire a taste for",
+      "acquire knowledge"
+    ],
     "contrast": [
-      { "word": "get", "note": "get is casual and instant; acquire stresses effort and time before something becomes yours" },
-      { "word": "buy", "note": "buy is only about paying money; acquire can be about skills, habits, or tastes" }
+      {
+        "word": "get",
+        "note": "get is casual and instant; acquire stresses effort and time before something becomes yours"
+      },
+      {
+        "word": "buy",
+        "note": "buy is only about paying money; acquire can be about skills, habits, or tastes"
+      }
     ]
   },
   {
@@ -18,10 +31,20 @@
     "visual": "a stick figure climbing step by step until it plants a flag at the very top",
     "example": "He achieved his goal of running ten kilometres without stopping.",
     "root": "a- (to) + chef (head) → bring to a head",
-    "family": ["achievement (n.)", "achievable (adj.)"],
-    "collocations": ["achieve a goal", "achieve success", "achieve a result"],
+    "family": [
+      "achievement (n.)",
+      "achievable (adj.)"
+    ],
+    "collocations": [
+      "achieve a goal",
+      "achieve success",
+      "achieve a result"
+    ],
     "contrast": [
-      { "word": "reach", "note": "reach focuses on arriving at a point; achieve adds the effort and the finished result" }
+      {
+        "word": "reach",
+        "note": "reach focuses on arriving at a point; achieve adds the effort and the finished result"
+      }
     ]
   },
   {
@@ -30,10 +53,20 @@
     "visual": "a stick figure opening a door to let someone in, then opening up and pointing at itself",
     "example": "She admitted that she had borrowed the book without asking.",
     "root": "ad- (to) + mittere (send) → send in",
-    "family": ["admission (n.)", "admittedly (adv.)"],
-    "collocations": ["admit a mistake", "admit to doing", "be admitted to"],
+    "family": [
+      "admission (n.)",
+      "admittedly (adv.)"
+    ],
+    "collocations": [
+      "admit a mistake",
+      "admit to doing",
+      "be admitted to"
+    ],
     "contrast": [
-      { "word": "confess", "note": "confess sounds heavier and often about guilt or crime; admit is more neutral" }
+      {
+        "word": "confess",
+        "note": "confess sounds heavier and often about guilt or crime; admit is more neutral"
+      }
     ]
   },
   {
@@ -42,11 +75,24 @@
     "visual": "a hand reaching into a still pool and sending ripples through the water",
     "example": "Lack of sleep affects how well you remember new words.",
     "root": "af- (to) + facere (do) → do something to",
-    "family": ["effect (n.)", "affected (adj.)"],
-    "collocations": ["affect the result", "deeply affected", "affect how"],
+    "family": [
+      "effect (n.)",
+      "affected (adj.)"
+    ],
+    "collocations": [
+      "affect the result",
+      "deeply affected",
+      "affect how"
+    ],
     "contrast": [
-      { "word": "effect", "note": "affect is the verb (to change); effect is the noun (the change itself)" },
-      { "word": "influence", "note": "influence is gentler and often about guiding someone's thinking" }
+      {
+        "word": "effect",
+        "note": "affect is the verb (to change); effect is the noun (the change itself)"
+      },
+      {
+        "word": "influence",
+        "note": "influence is gentler and often about guiding someone's thinking"
+      }
     ]
   },
   {
@@ -55,10 +101,20 @@
     "visual": "a stick figure stepping aside and opening its hand: go ahead",
     "example": "The new rule allows students to borrow up to five books at once.",
     "root": "al- (to) + laudare (praise) → approve, let it be",
-    "family": ["allowance (n.)", "allowable (adj.)"],
-    "collocations": ["allow someone to", "allow for", "be allowed to"],
+    "family": [
+      "allowance (n.)",
+      "allowable (adj.)"
+    ],
+    "collocations": [
+      "allow someone to",
+      "allow for",
+      "be allowed to"
+    ],
     "contrast": [
-      { "word": "permit", "note": "permit is more formal and often about official rules; allow is everyday" }
+      {
+        "word": "permit",
+        "note": "permit is more formal and often about official rules; allow is everyday"
+      }
     ]
   },
   {
@@ -67,10 +123,20 @@
     "visual": "a stick figure standing on a box with a megaphone, telling the crowd something new",
     "example": "The school announced that the exam would be moved to Friday.",
     "root": "an- (to) + nuntiare (report) → bring news to",
-    "family": ["announcement (n.)", "announcer (n.)"],
-    "collocations": ["announce a decision", "announce that", "publicly announce"],
+    "family": [
+      "announcement (n.)",
+      "announcer (n.)"
+    ],
+    "collocations": [
+      "announce a decision",
+      "announce that",
+      "publicly announce"
+    ],
     "contrast": [
-      { "word": "declare", "note": "declare is firmer and more official, like stating a position; announce is simply giving news" }
+      {
+        "word": "declare",
+        "note": "declare is firmer and more official, like stating a position; announce is simply giving news"
+      }
     ]
   },
   {
@@ -79,10 +145,20 @@
     "visual": "a stick figure smoothing a patch onto cloth, then pressing a rule onto a problem",
     "example": "You can apply what you learned in class to real problems.",
     "root": "ap- (to) + plicare (fold) → fold onto",
-    "family": ["application (n.)", "applicable (adj.)"],
-    "collocations": ["apply for a job", "apply to a university", "apply a rule"],
+    "family": [
+      "application (n.)",
+      "applicable (adj.)"
+    ],
+    "collocations": [
+      "apply for a job",
+      "apply to a university",
+      "apply a rule"
+    ],
     "contrast": [
-      { "word": "use", "note": "use is general; apply stresses putting something onto a specific case or surface" }
+      {
+        "word": "use",
+        "note": "use is general; apply stresses putting something onto a specific case or surface"
+      }
     ]
   },
   {
@@ -91,10 +167,19 @@
     "visual": "a stick figure walking toward a door from far away, each step getting closer",
     "example": "Winter is approaching, and the days are getting shorter.",
     "root": "ap- (to) + prope (near) → come near",
-    "family": ["approachable (adj.)"],
-    "collocations": ["approach a problem", "a new approach", "as winter approaches"],
+    "family": [
+      "approachable (adj.)"
+    ],
+    "collocations": [
+      "approach a problem",
+      "a new approach",
+      "as winter approaches"
+    ],
     "contrast": [
-      { "word": "reach", "note": "reach is arriving; approach is only getting closer, not there yet" }
+      {
+        "word": "reach",
+        "note": "reach is arriving; approach is only getting closer, not there yet"
+      }
     ]
   },
   {
@@ -103,10 +188,20 @@
     "visual": "a stick figure laying reasons on a table one by one, pointing at each",
     "example": "They argued that the plan would cost too much.",
     "root": "Latin arguere → make clear, prove",
-    "family": ["argument (n.)", "arguable (adj.)"],
-    "collocations": ["argue that", "argue with someone", "argue about"],
+    "family": [
+      "argument (n.)",
+      "arguable (adj.)"
+    ],
+    "collocations": [
+      "argue that",
+      "argue with someone",
+      "argue about"
+    ],
     "contrast": [
-      { "word": "quarrel", "note": "quarrel is an angry fight; argue can be calm reasoning or a debate" }
+      {
+        "word": "quarrel",
+        "note": "quarrel is an angry fight; argue can be calm reasoning or a debate"
+      }
     ]
   },
   {
@@ -115,10 +210,20 @@
     "visual": "a stick figure picking up an idea and putting it on like a coat without looking inside",
     "example": "Do not assume that a long word is a difficult word.",
     "root": "as- (to) + sumere (take) → take to yourself",
-    "family": ["assumption (n.)", "assumed (adj.)"],
-    "collocations": ["assume that", "assume responsibility", "it is safe to assume"],
+    "family": [
+      "assumption (n.)",
+      "assumed (adj.)"
+    ],
+    "collocations": [
+      "assume that",
+      "assume responsibility",
+      "it is safe to assume"
+    ],
     "contrast": [
-      { "word": "guess", "note": "guess admits you are unsure; assume often quietly treats it as true" }
+      {
+        "word": "guess",
+        "note": "guess admits you are unsure; assume often quietly treats it as true"
+      }
     ]
   },
   {
@@ -127,10 +232,20 @@
     "visual": "a stick figure leaning forward and turning its head toward a speaker",
     "example": "All first-year students must attend the safety lecture.",
     "root": "at- (to) + tendere (stretch) → stretch toward",
-    "family": ["attention (n.)", "attendance (n.)"],
-    "collocations": ["attend a class", "attend a meeting", "attend to"],
+    "family": [
+      "attention (n.)",
+      "attendance (n.)"
+    ],
+    "collocations": [
+      "attend a class",
+      "attend a meeting",
+      "attend to"
+    ],
     "contrast": [
-      { "word": "join", "note": "join means becoming part of; attend means being present, often just listening" }
+      {
+        "word": "join",
+        "note": "join means becoming part of; attend means being present, often just listening"
+      }
     ]
   },
   {
@@ -139,10 +254,20 @@
     "visual": "a stick figure sidestepping a puddle on the pavement",
     "example": "Try to avoid using the same word twice in one sentence.",
     "root": "Old French esvuidier → clear out, go out of the way",
-    "family": ["avoidable (adj.)", "avoidance (n.)"],
-    "collocations": ["avoid doing", "avoid a mistake", "avoid the risk"],
+    "family": [
+      "avoidable (adj.)",
+      "avoidance (n.)"
+    ],
+    "collocations": [
+      "avoid doing",
+      "avoid a mistake",
+      "avoid the risk"
+    ],
     "contrast": [
-      { "word": "prevent", "note": "prevent stops something from happening at all; avoid keeps yourself away from it" }
+      {
+        "word": "prevent",
+        "note": "prevent stops something from happening at all; avoid keeps yourself away from it"
+      }
     ]
   },
   {
@@ -151,10 +276,20 @@
     "visual": "a stick figure drumming on a drum, then raising both arms after a race",
     "example": "Her record beat the old one by two full seconds.",
     "root": "Old English beatan → strike",
-    "family": ["beaten (adj.)", "beating (n.)"],
-    "collocations": ["beat a record", "beat someone in a game", "heart beats"],
+    "family": [
+      "beaten (adj.)",
+      "beating (n.)"
+    ],
+    "collocations": [
+      "beat a record",
+      "beat someone in a game",
+      "heart beats"
+    ],
     "contrast": [
-      { "word": "win", "note": "win focuses on the prize; beat focuses on the person or record you defeat" }
+      {
+        "word": "win",
+        "note": "win focuses on the prize; beat focuses on the person or record you defeat"
+      }
     ]
   },
   {
@@ -163,10 +298,20 @@
     "visual": "a stick figure loading heavy boxes onto a cart, then plugging a phone into the wall",
     "example": "The shop charges ten yuan for delivery.",
     "root": "Latin carricare → load a cart",
-    "family": ["charged (adj.)", "charger (n.)"],
-    "collocations": ["charge a fee", "in charge of", "charge a phone"],
+    "family": [
+      "charged (adj.)",
+      "charger (n.)"
+    ],
+    "collocations": [
+      "charge a fee",
+      "in charge of",
+      "charge a phone"
+    ],
     "contrast": [
-      { "word": "cost", "note": "cost is what you pay; charge is what the seller asks you to pay" }
+      {
+        "word": "cost",
+        "note": "cost is what you pay; charge is what the seller asks you to pay"
+      }
     ]
   },
   {
@@ -175,10 +320,20 @@
     "visual": "a stick figure raising its hand high and calling out in a crowded room",
     "example": "He claims he finished the whole book in one night.",
     "root": "Latin clamare → cry out",
-    "family": ["claim (n.)", "reclaim (v.)"],
-    "collocations": ["claim that", "claim responsibility", "make a claim"],
+    "family": [
+      "claim (n.)",
+      "reclaim (v.)"
+    ],
+    "collocations": [
+      "claim that",
+      "claim responsibility",
+      "make a claim"
+    ],
     "contrast": [
-      { "word": "state", "note": "state is a calm statement; claim suggests others may doubt it" }
+      {
+        "word": "state",
+        "note": "state is a calm statement; claim suggests others may doubt it"
+      }
     ]
   },
   {
@@ -187,10 +342,20 @@
     "visual": "a stick figure holding two apples up at the same height, eyes moving left and right",
     "example": "Compare the two sentences and find the small difference.",
     "root": "com- (together) + par (equal) → put side by side as equals",
-    "family": ["comparison (n.)", "comparable (adj.)"],
-    "collocations": ["compare A with B", "compared to", "compare prices"],
+    "family": [
+      "comparison (n.)",
+      "comparable (adj.)"
+    ],
+    "collocations": [
+      "compare A with B",
+      "compared to",
+      "compare prices"
+    ],
     "contrast": [
-      { "word": "contrast", "note": "contrast highlights differences; compare can be about both similarities and differences" }
+      {
+        "word": "contrast",
+        "note": "contrast highlights differences; compare can be about both similarities and differences"
+      }
     ]
   },
   {
@@ -199,10 +364,21 @@
     "visual": "a stick figure pouring the last piece into a puzzle until the picture is whole",
     "example": "Please complete the form and hand it to the teacher.",
     "root": "com- (fully) + plere (fill) → fill up",
-    "family": ["completion (n.)", "completely (adv.)", "complete (adj.)"],
-    "collocations": ["complete a task", "complete the form", "a complete set"],
+    "family": [
+      "completion (n.)",
+      "completely (adv.)",
+      "complete (adj.)"
+    ],
+    "collocations": [
+      "complete a task",
+      "complete the form",
+      "a complete set"
+    ],
     "contrast": [
-      { "word": "finish", "note": "finish is about reaching the end; complete stresses that every part is filled in" }
+      {
+        "word": "finish",
+        "note": "finish is about reaching the end; complete stresses that every part is filled in"
+      }
     ]
   },
   {
@@ -211,10 +387,20 @@
     "visual": "a stick figure standing in front of an orchestra, hands guiding every player",
     "example": "The school conducted a survey of students' reading habits.",
     "root": "con- (together) + ducere (lead) → lead together",
-    "family": ["conductor (n.)", "conduction (n.)"],
-    "collocations": ["conduct a survey", "conduct research", "conduct an experiment"],
+    "family": [
+      "conductor (n.)",
+      "conduction (n.)"
+    ],
+    "collocations": [
+      "conduct a survey",
+      "conduct research",
+      "conduct an experiment"
+    ],
     "contrast": [
-      { "word": "carry out", "note": "carry out is plainer and often for tasks; conduct sounds formal and is used for research or surveys" }
+      {
+        "word": "carry out",
+        "note": "carry out is plainer and often for tasks; conduct sounds formal and is used for research or surveys"
+      }
     ]
   },
   {
@@ -223,10 +409,20 @@
     "visual": "a stick figure turning a small object over and over in its hands, studying all sides",
     "example": "Before choosing a major, consider what you enjoy doing for hours.",
     "root": "con- (together) + sidus (star) → look at the stars together, examine closely",
-    "family": ["consideration (n.)", "considerate (adj.)"],
-    "collocations": ["consider doing", "consider it", "seriously consider"],
+    "family": [
+      "consideration (n.)",
+      "considerate (adj.)"
+    ],
+    "collocations": [
+      "consider doing",
+      "consider it",
+      "seriously consider"
+    ],
     "contrast": [
-      { "word": "think about", "note": "think about is casual; consider is more careful and often comes before a decision" }
+      {
+        "word": "think about",
+        "note": "think about is casual; consider is more careful and often comes before a decision"
+      }
     ]
   },
   {
@@ -235,10 +431,20 @@
     "visual": "a box with walls around small objects, keeping them all inside",
     "example": "This drink contains no sugar at all.",
     "root": "con- (together) + tenere (hold) → hold together inside",
-    "family": ["container (n.)", "containment (n.)"],
-    "collocations": ["contain sugar", "contain information", "be contained in"],
+    "family": [
+      "container (n.)",
+      "containment (n.)"
+    ],
+    "collocations": [
+      "contain sugar",
+      "contain information",
+      "be contained in"
+    ],
     "contrast": [
-      { "word": "include", "note": "include names one part of a whole; contain means holding something inside, often hidden or as an ingredient" }
+      {
+        "word": "include",
+        "note": "include names one part of a whole; contain means holding something inside, often hidden or as an ingredient"
+      }
     ]
   },
   {
@@ -247,10 +453,20 @@
     "visual": "a stick figure drawing one long line across the page without lifting the pen",
     "example": "She continued reading even after the bell rang.",
     "root": "con- (together) + tenere (hold) → hold together, keep unbroken",
-    "family": ["continuous (adj.)", "continuation (n.)"],
-    "collocations": ["continue doing", "continue to do", "continue with"],
+    "family": [
+      "continuous (adj.)",
+      "continuation (n.)"
+    ],
+    "collocations": [
+      "continue doing",
+      "continue to do",
+      "continue with"
+    ],
     "contrast": [
-      { "word": "keep", "note": "keep is informal and needs another verb; continue is neutral and works alone" }
+      {
+        "word": "keep",
+        "note": "keep is informal and needs another verb; continue is neutral and works alone"
+      }
     ]
   },
   {
@@ -259,10 +475,20 @@
     "visual": "several stick figures each dropping a coin into one big jar in the middle",
     "example": "Every member contributed one idea to the project.",
     "root": "con- (together) + tribuere (give) → give together",
-    "family": ["contribution (n.)", "contributor (n.)"],
-    "collocations": ["contribute to", "contribute money", "make a contribution"],
+    "family": [
+      "contribution (n.)",
+      "contributor (n.)"
+    ],
+    "collocations": [
+      "contribute to",
+      "contribute money",
+      "make a contribution"
+    ],
     "contrast": [
-      { "word": "donate", "note": "donate is giving money or goods to a cause; contribute can be money, ideas, effort, or time" }
+      {
+        "word": "donate",
+        "note": "donate is giving money or goods to a cause; contribute can be money, ideas, effort, or time"
+      }
     ]
   },
   {
@@ -271,22 +497,43 @@
     "visual": "a stick figure pulling a blanket over a sleeping friend",
     "example": "Snow covered the whole playground overnight.",
     "root": "co- (over) + operire (hide) → put over",
-    "family": ["coverage (n.)", "covering (n.)"],
-    "collocations": ["cover the cost", "be covered with", "cover a topic"],
+    "family": [
+      "coverage (n.)",
+      "covering (n.)"
+    ],
+    "collocations": [
+      "cover the cost",
+      "be covered with",
+      "cover a topic"
+    ],
     "contrast": [
-      { "word": "hide", "note": "hide is about keeping out of sight; cover is about putting something over the top" }
+      {
+        "word": "hide",
+        "note": "hide is about keeping out of sight; cover is about putting something over the top"
+      }
     ]
   },
   {
     "word": "create",
     "core": "to bring something new into being",
     "visual": "a stick figure shaping clay with both hands until a new pot stands there",
-    "example": "The app creates a short quiz from any word list.",
+    "example": "The art club created a huge wall painting for the school gate.",
     "root": "Latin creare → make, grow",
-    "family": ["creation (n.)", "creative (adj.)", "creator (n.)"],
-    "collocations": ["create a problem", "create an account", "create opportunities"],
+    "family": [
+      "creation (n.)",
+      "creative (adj.)",
+      "creator (n.)"
+    ],
+    "collocations": [
+      "create a problem",
+      "create an account",
+      "create opportunities"
+    ],
     "contrast": [
-      { "word": "make", "note": "make is everyday and about forming things; create adds the sense of something new and original" }
+      {
+        "word": "make",
+        "note": "make is everyday and about forming things; create adds the sense of something new and original"
+      }
     ]
   },
   {
@@ -295,10 +542,20 @@
     "visual": "a stick figure standing at a fork in the road and cutting off one path with scissors",
     "example": "We decided to take the earlier train.",
     "root": "de- (off) + caedere (cut) → cut off",
-    "family": ["decision (n.)", "decisive (adj.)"],
-    "collocations": ["decide to do", "decide on", "hard to decide"],
+    "family": [
+      "decision (n.)",
+      "decisive (adj.)"
+    ],
+    "collocations": [
+      "decide to do",
+      "decide on",
+      "hard to decide"
+    ],
     "contrast": [
-      { "word": "choose", "note": "choose is picking from options; decide is settling the matter and ending doubt" }
+      {
+        "word": "choose",
+        "note": "choose is picking from options; decide is settling the matter and ending doubt"
+      }
     ]
   },
   {
@@ -307,10 +564,20 @@
     "visual": "a stick figure drawing a clear circle around an object with chalk",
     "example": "The dictionary defines success in many different ways.",
     "root": "de- (completely) + finire (set a boundary) → set the boundary",
-    "family": ["definition (n.)", "definite (adj.)"],
-    "collocations": ["define a term", "clearly defined", "define success"],
+    "family": [
+      "definition (n.)",
+      "definite (adj.)"
+    ],
+    "collocations": [
+      "define a term",
+      "clearly defined",
+      "define success"
+    ],
     "contrast": [
-      { "word": "describe", "note": "describe tells what it looks like; define sets the exact boundary of what counts" }
+      {
+        "word": "describe",
+        "note": "describe tells what it looks like; define sets the exact boundary of what counts"
+      }
     ]
   },
   {
@@ -319,10 +586,20 @@
     "visual": "a stick figure riding a bike with a box, handing it straight into someone's hands",
     "example": "The package was delivered to the wrong building.",
     "root": "de- (out) + liberare (free) → free out, hand over",
-    "family": ["delivery (n.)", "deliverer (n.)"],
-    "collocations": ["deliver a package", "deliver a speech", "deliver results"],
+    "family": [
+      "delivery (n.)",
+      "deliverer (n.)"
+    ],
+    "collocations": [
+      "deliver a package",
+      "deliver a speech",
+      "deliver results"
+    ],
     "contrast": [
-      { "word": "send", "note": "send is starting it on its way; deliver is getting it all the way to the receiver" }
+      {
+        "word": "send",
+        "note": "send is starting it on its way; deliver is getting it all the way to the receiver"
+      }
     ]
   },
   {
@@ -331,10 +608,20 @@
     "visual": "a stick figure standing tall, holding out an open hand and tapping its foot",
     "example": "The job demands patience and careful attention.",
     "root": "de- (from) + mandare (order) → order from",
-    "family": ["demanding (adj.)", "demand (n.)"],
-    "collocations": ["demand an answer", "in demand", "meet the demand"],
+    "family": [
+      "demanding (adj.)",
+      "demand (n.)"
+    ],
+    "collocations": [
+      "demand an answer",
+      "in demand",
+      "meet the demand"
+    ],
     "contrast": [
-      { "word": "ask", "note": "ask is neutral and can be refused easily; demand is firm and expects to be obeyed" }
+      {
+        "word": "ask",
+        "note": "ask is neutral and can be refused easily; demand is firm and expects to be obeyed"
+      }
     ]
   },
   {
@@ -343,10 +630,20 @@
     "visual": "a stick figure planting a stake in the ground and drawing a firm line",
     "example": "The test will determine which class you join.",
     "root": "de- (completely) + terminare (set a boundary) → set the end",
-    "family": ["determination (n.)", "determined (adj.)"],
-    "collocations": ["determine whether", "determine the result", "be determined to"],
+    "family": [
+      "determination (n.)",
+      "determined (adj.)"
+    ],
+    "collocations": [
+      "determine whether",
+      "determine the result",
+      "be determined to"
+    ],
     "contrast": [
-      { "word": "decide", "note": "decide is a person settling a choice; determine often means something settles the outcome" }
+      {
+        "word": "decide",
+        "note": "decide is a person settling a choice; determine often means something settles the outcome"
+      }
     ]
   },
   {
@@ -355,10 +652,21 @@
     "visual": "a stick figure unwrapping a seed packet layer by layer until a tall plant stands there",
     "example": "Reading every day helps you develop a feel for English.",
     "root": "de- (un-) + Old French voloper (wrap) → unwrap",
-    "family": ["development (n.)", "developer (n.)", "developing (adj.)"],
-    "collocations": ["develop a skill", "develop a habit", "develop slowly"],
+    "family": [
+      "development (n.)",
+      "developer (n.)",
+      "developing (adj.)"
+    ],
+    "collocations": [
+      "develop a skill",
+      "develop a habit",
+      "develop slowly"
+    ],
     "contrast": [
-      { "word": "grow", "note": "grow is natural and gradual; develop adds the idea of unfolding hidden potential step by step" }
+      {
+        "word": "grow",
+        "note": "grow is natural and gradual; develop adds the idea of unfolding hidden potential step by step"
+      }
     ]
   },
   {
@@ -367,10 +675,19 @@
     "visual": "a stick figure pulling a cloth off a table to reveal a hidden object",
     "example": "She discovered a small bookshop behind the train station.",
     "root": "dis- (off) + cooperire (cover) → uncover",
-    "family": ["discovery (n.)"],
-    "collocations": ["discover that", "discover a new way", "recently discovered"],
+    "family": [
+      "discovery (n.)"
+    ],
+    "collocations": [
+      "discover that",
+      "discover a new way",
+      "recently discovered"
+    ],
     "contrast": [
-      { "word": "find", "note": "find can be by accident or searching; discover stresses seeing something unknown before" }
+      {
+        "word": "find",
+        "note": "find can be by accident or searching; discover stresses seeing something unknown before"
+      }
     ]
   },
   {
@@ -379,10 +696,19 @@
     "visual": "a group of stick figures around a table, passing pieces of an idea from hand to hand",
     "example": "We discussed the plan for almost an hour.",
     "root": "dis- (apart) + quatere (shake) → shake apart, examine",
-    "family": ["discussion (n.)"],
-    "collocations": ["discuss a problem", "discuss with someone", "discuss whether"],
+    "family": [
+      "discussion (n.)"
+    ],
+    "collocations": [
+      "discuss a problem",
+      "discuss with someone",
+      "discuss whether"
+    ],
     "contrast": [
-      { "word": "talk about", "note": "talk about is casual; discuss sounds more focused and often more formal" }
+      {
+        "word": "talk about",
+        "note": "talk about is casual; discuss sounds more focused and often more formal"
+      }
     ]
   },
   {
@@ -391,10 +717,20 @@
     "visual": "a stick figure opening its hand and letting a coin fall to the ground",
     "example": "Be careful not to drop the glass.",
     "root": "Old English dropa → a drop of liquid",
-    "family": ["drop (n.)", "dropout (n.)"],
-    "collocations": ["drop a class", "drop by", "a drop in prices"],
+    "family": [
+      "drop (n.)",
+      "dropout (n.)"
+    ],
+    "collocations": [
+      "drop a class",
+      "drop by",
+      "a drop in prices"
+    ],
     "contrast": [
-      { "word": "fall", "note": "fall is what the thing does by itself; drop is when someone lets it go" }
+      {
+        "word": "fall",
+        "note": "fall is what the thing does by itself; drop is when someone lets it go"
+      }
     ]
   },
   {
@@ -403,10 +739,20 @@
     "visual": "a stick figure placing a small warm flame into another figure's chest",
     "example": "Her teacher encouraged her to speak up in class.",
     "root": "en- (in) + courage (heart) → put heart into",
-    "family": ["encouragement (n.)", "encouraging (adj.)"],
-    "collocations": ["encourage someone to", "encourage students", "strongly encourage"],
+    "family": [
+      "encouragement (n.)",
+      "encouraging (adj.)"
+    ],
+    "collocations": [
+      "encourage someone to",
+      "encourage students",
+      "strongly encourage"
+    ],
     "contrast": [
-      { "word": "push", "note": "push can feel forceful; encourage is warmer and builds confidence" }
+      {
+        "word": "push",
+        "note": "push can feel forceful; encourage is warmer and builds confidence"
+      }
     ]
   },
   {
@@ -415,10 +761,20 @@
     "visual": "a stick figure stepping through a doorway from bright outside into a room",
     "example": "Please knock before you enter the office.",
     "root": "Latin intrare → go inside",
-    "family": ["entry (n.)", "entrance (n.)"],
-    "collocations": ["enter a room", "enter a competition", "enter data"],
+    "family": [
+      "entry (n.)",
+      "entrance (n.)"
+    ],
+    "collocations": [
+      "enter a room",
+      "enter a competition",
+      "enter data"
+    ],
     "contrast": [
-      { "word": "join", "note": "join means becoming part of a group; enter is simply going in or taking part" }
+      {
+        "word": "join",
+        "note": "join means becoming part of a group; enter is simply going in or taking part"
+      }
     ]
   },
   {
@@ -427,10 +783,20 @@
     "visual": "a stick figure pushing a post deep into the ground and testing it with both hands",
     "example": "The club was established by three students in 2019.",
     "root": "Latin stabilire → make stand firm",
-    "family": ["establishment (n.)", "established (adj.)"],
-    "collocations": ["establish a system", "establish trust", "well established"],
+    "family": [
+      "establishment (n.)",
+      "established (adj.)"
+    ],
+    "collocations": [
+      "establish a system",
+      "establish trust",
+      "well established"
+    ],
     "contrast": [
-      { "word": "build", "note": "build is about putting parts together; establish stresses making something stable and lasting" }
+      {
+        "word": "build",
+        "note": "build is about putting parts together; establish stresses making something stable and lasting"
+      }
     ]
   },
   {
@@ -439,10 +805,20 @@
     "visual": "a stick figure stepping out from behind a curtain, clearly standing in the room",
     "example": "Such a word does not exist in English.",
     "root": "ex- (out) + sistere (stand) → stand forth",
-    "family": ["existence (n.)", "existing (adj.)"],
-    "collocations": ["does not exist", "exist in", "the problem exists"],
+    "family": [
+      "existence (n.)",
+      "existing (adj.)"
+    ],
+    "collocations": [
+      "does not exist",
+      "exist in",
+      "the problem exists"
+    ],
     "contrast": [
-      { "word": "live", "note": "live is for living things; exist is simply being real or present" }
+      {
+        "word": "live",
+        "note": "live is for living things; exist is simply being real or present"
+      }
     ]
   },
   {
@@ -451,10 +827,21 @@
     "visual": "a stick figure standing at a window, watching the road for someone to come",
     "example": "I expect the results to come out next week.",
     "root": "ex- (out) + spectare (look) → look out for",
-    "family": ["expectation (n.)", "expected (adj.)", "unexpected (adj.)"],
-    "collocations": ["expect to do", "be expected to", "as expected"],
+    "family": [
+      "expectation (n.)",
+      "expected (adj.)",
+      "unexpected (adj.)"
+    ],
+    "collocations": [
+      "expect to do",
+      "be expected to",
+      "as expected"
+    ],
     "contrast": [
-      { "word": "hope", "note": "hope is wishing for it; expect is believing it will actually happen" }
+      {
+        "word": "hope",
+        "note": "hope is wishing for it; expect is believing it will actually happen"
+      }
     ]
   },
   {
@@ -463,10 +850,20 @@
     "visual": "a stick figure flattening a crumpled map on a table and smoothing it out",
     "example": "Can you explain why the answer is wrong?",
     "root": "ex- (out) + planare (flatten) → spread out flat",
-    "family": ["explanation (n.)", "explanatory (adj.)"],
-    "collocations": ["explain why", "explain to someone", "clearly explain"],
+    "family": [
+      "explanation (n.)",
+      "explanatory (adj.)"
+    ],
+    "collocations": [
+      "explain why",
+      "explain to someone",
+      "clearly explain"
+    ],
     "contrast": [
-      { "word": "describe", "note": "describe paints what it is like; explain shows why or how it works" }
+      {
+        "word": "describe",
+        "note": "describe paints what it is like; explain shows why or how it works"
+      }
     ]
   },
   {
@@ -475,10 +872,20 @@
     "visual": "a stick figure pulling an object out of a bag and holding it up to the light",
     "example": "Children are exposed to thousands of English words before they speak.",
     "root": "ex- (out) + ponere (put) → put out in the open",
-    "family": ["exposure (n.)", "exposed (adj.)"],
-    "collocations": ["be exposed to", "expose a problem", "expose the truth"],
+    "family": [
+      "exposure (n.)",
+      "exposed (adj.)"
+    ],
+    "collocations": [
+      "be exposed to",
+      "expose a problem",
+      "expose the truth"
+    ],
     "contrast": [
-      { "word": "show", "note": "show is simply letting someone see; expose stresses taking something out of hiding or protection" }
+      {
+        "word": "show",
+        "note": "show is simply letting someone see; expose stresses taking something out of hiding or protection"
+      }
     ]
   },
   {
@@ -487,10 +894,20 @@
     "visual": "a stick figure squeezing a tube of paint so the colour comes out onto paper",
     "example": "Music can express feelings that words cannot.",
     "root": "ex- (out) + premere (press) → press out",
-    "family": ["expression (n.)", "expressive (adj.)"],
-    "collocations": ["express an idea", "express yourself", "express a feeling"],
+    "family": [
+      "expression (n.)",
+      "expressive (adj.)"
+    ],
+    "collocations": [
+      "express an idea",
+      "express yourself",
+      "express a feeling"
+    ],
     "contrast": [
-      { "word": "say", "note": "say is just words; express includes feelings, art, actions, and tone" }
+      {
+        "word": "say",
+        "note": "say is just words; express includes feelings, art, actions, and tone"
+      }
     ]
   },
   {
@@ -499,10 +916,20 @@
     "visual": "a stick figure jumping for a bar and landing just below it",
     "example": "He failed the driving test twice before passing.",
     "root": "Old French faillir → be lacking, miss the mark",
-    "family": ["failure (n.)", "failed (adj.)"],
-    "collocations": ["fail a test", "fail to do", "fail completely"],
+    "family": [
+      "failure (n.)",
+      "failed (adj.)"
+    ],
+    "collocations": [
+      "fail a test",
+      "fail to do",
+      "fail completely"
+    ],
     "contrast": [
-      { "word": "lose", "note": "lose is about not winning against others; fail is about not meeting a standard or goal" }
+      {
+        "word": "lose",
+        "note": "lose is about not winning against others; fail is about not meeting a standard or goal"
+      }
     ]
   },
   {
@@ -511,10 +938,20 @@
     "visual": "a stick figure with both fists up, pushing back against a strong wind",
     "example": "She had to fight the urge to check her phone.",
     "root": "Old English feohtan → strike",
-    "family": ["fighter (n.)", "fighting (n.)"],
-    "collocations": ["fight for", "fight against", "fight a habit"],
+    "family": [
+      "fighter (n.)",
+      "fighting (n.)"
+    ],
+    "collocations": [
+      "fight for",
+      "fight against",
+      "fight a habit"
+    ],
     "contrast": [
-      { "word": "argue", "note": "argue is with words; fight can be with hands, words, or effort" }
+      {
+        "word": "argue",
+        "note": "argue is with words; fight can be with hands, words, or effort"
+      }
     ]
   },
   {
@@ -523,10 +960,20 @@
     "visual": "a stick figure turning a magnifying glass until all the sunlight burns one bright dot",
     "example": "Turn off your phone and focus on one task at a time.",
     "root": "Latin focus → hearth, the fire at the centre of the home",
-    "family": ["focused (adj.)", "focus (n.)"],
-    "collocations": ["focus on", "focus your attention", "main focus"],
+    "family": [
+      "focused (adj.)",
+      "focus (n.)"
+    ],
+    "collocations": [
+      "focus on",
+      "focus your attention",
+      "main focus"
+    ],
     "contrast": [
-      { "word": "concentrate", "note": "concentrate is close in meaning but often about mental effort; focus also works for cameras, light, and plans" }
+      {
+        "word": "concentrate",
+        "note": "concentrate is close in meaning but often about mental effort; focus also works for cameras, light, and plans"
+      }
     ]
   },
   {
@@ -535,10 +982,20 @@
     "visual": "a stick figure adding coins to a jar one by one, the pile slowly rising",
     "example": "You gain confidence every time you speak English out loud.",
     "root": "Old French gaaignier → earn, acquire",
-    "family": ["gain (n.)", "gainer (n.)"],
-    "collocations": ["gain experience", "gain weight", "gain an advantage"],
+    "family": [
+      "gain (n.)",
+      "gainer (n.)"
+    ],
+    "collocations": [
+      "gain experience",
+      "gain weight",
+      "gain an advantage"
+    ],
     "contrast": [
-      { "word": "win", "note": "win is beating others in a contest; gain is getting more of something over time" }
+      {
+        "word": "win",
+        "note": "win is beating others in a contest; gain is getting more of something over time"
+      }
     ]
   },
   {
@@ -547,10 +1004,20 @@
     "visual": "a stick figure gripping a suitcase handle firmly and lifting it easily",
     "example": "She handled the difficult question calmly.",
     "root": "Old English handle → the part you hold",
-    "family": ["handle (n.)", "handled (adj.)"],
-    "collocations": ["handle a problem", "handle pressure", "handle with care"],
+    "family": [
+      "handle (n.)",
+      "handled (adj.)"
+    ],
+    "collocations": [
+      "handle a problem",
+      "handle pressure",
+      "handle with care"
+    ],
     "contrast": [
-      { "word": "deal with", "note": "deal with is more general; handle adds the picture of keeping it under control in your hands" }
+      {
+        "word": "deal with",
+        "note": "deal with is more general; handle adds the picture of keeping it under control in your hands"
+      }
     ]
   },
   {
@@ -559,10 +1026,20 @@
     "visual": "a stick figure hooking a coat on a peg and letting it swing freely",
     "example": "Hang your bag on the hook behind the door.",
     "root": "Old English hon → hang",
-    "family": ["hanger (n.)", "hanging (adj.)"],
-    "collocations": ["hang on", "hang up", "hang out"],
+    "family": [
+      "hanger (n.)",
+      "hanging (adj.)"
+    ],
+    "collocations": [
+      "hang on",
+      "hang up",
+      "hang out"
+    ],
     "contrast": [
-      { "word": "suspend", "note": "suspend is formal and often temporary; hang is everyday and physical" }
+      {
+        "word": "suspend",
+        "note": "suspend is formal and often temporary; hang is everyday and physical"
+      }
     ]
   },
   {
@@ -571,10 +1048,20 @@
     "visual": "a stick figure closing both hands around a small bird without squeezing it",
     "example": "Hold the cup steady while you pour.",
     "root": "Old English healdan → keep, watch over",
-    "family": ["holder (n.)", "holding (n.)"],
-    "collocations": ["hold on", "hold a meeting", "hold back"],
+    "family": [
+      "holder (n.)",
+      "holding (n.)"
+    ],
+    "collocations": [
+      "hold on",
+      "hold a meeting",
+      "hold back"
+    ],
     "contrast": [
-      { "word": "keep", "note": "keep is about having it stay with you; hold is about the grip or the position" }
+      {
+        "word": "keep",
+        "note": "keep is about having it stay with you; hold is about the grip or the position"
+      }
     ]
   },
   {
@@ -583,10 +1070,21 @@
     "visual": "a stick figure in a line-up pointing straight at one person under a bright light",
     "example": "Can you identify which sentence has a grammar mistake?",
     "root": "Latin idem (same) + facere (make) → make the same, point out as one",
-    "family": ["identity (n.)", "identification (n.)", "identifiable (adj.)"],
-    "collocations": ["identify a problem", "identify with", "identify the cause"],
+    "family": [
+      "identity (n.)",
+      "identification (n.)",
+      "identifiable (adj.)"
+    ],
+    "collocations": [
+      "identify a problem",
+      "identify with",
+      "identify the cause"
+    ],
     "contrast": [
-      { "word": "recognize", "note": "recognize is knowing again when you see it; identify is pointing it out clearly" }
+      {
+        "word": "recognize",
+        "note": "recognize is knowing again when you see it; identify is pointing it out clearly"
+      }
     ]
   },
   {
@@ -595,10 +1093,21 @@
     "visual": "a stick figure closing its eyes while a thought bubble shows a sunny beach",
     "example": "Imagine you are standing at the gate of a foreign airport.",
     "root": "Latin imaginari → picture oneself, from imago (image)",
-    "family": ["imagination (n.)", "imaginary (adj.)", "imaginative (adj.)"],
-    "collocations": ["imagine that", "imagine doing", "hard to imagine"],
+    "family": [
+      "imagination (n.)",
+      "imaginary (adj.)",
+      "imaginative (adj.)"
+    ],
+    "collocations": [
+      "imagine that",
+      "imagine doing",
+      "hard to imagine"
+    ],
     "contrast": [
-      { "word": "suppose", "note": "suppose is taking something as a starting point; imagine is making a picture or scene in your mind" }
+      {
+        "word": "suppose",
+        "note": "suppose is taking something as a starting point; imagine is making a picture or scene in your mind"
+      }
     ]
   }
 ]

@@ -241,7 +241,7 @@ export function SettingsPage({ settings, onSettingsChange }: Props) {
           <label className="flex items-center justify-between text-xs cursor-pointer">
             <span className="text-slate-600">
               {settings.drillOrder === 'sense'
-                ? '词感模式回退阶段跳过 CEFR A1 基础词'
+                ? '跳过 CEFR A1 基础词（仅词感学完后的回退阶段生效）'
                 : '词频模式跳过 CEFR A1 基础词'}
             </span>
             <input

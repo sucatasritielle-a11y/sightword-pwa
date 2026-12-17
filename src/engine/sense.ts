@@ -17,13 +17,16 @@ export interface SenseCardView {
 }
 
 /**
- * Fallback core feel for words without a curated sense card:
- * the shortest non-empty English sense is usually the cleanest one-line core.
+ * Fallback core for words without a curated sense card:
+ * use the primary (first) English sense so the core always matches the word's
+ * main meaning and the shown example, never a random shorter side-sense.
  */
 export function pickFallbackCore(senses: readonly { pos: string; en: string }[]): string {
-  const list = senses.map((s) => (s.en || '').trim()).filter(Boolean);
-  if (list.length === 0) return '';
-  return [...list].sort((a, b) => a.length - b.length)[0];
+  for (const s of senses) {
+    const text = (s.en || '').trim();
+    if (text) return text;
+  }
+  return '';
 }
 
 /**
